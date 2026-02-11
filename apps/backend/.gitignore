@@ -1,0 +1,60 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+.env
+.env.api.local
+.env.api.dev
+.env.api.prod
+.env.batch.local
+.env.batch.dev
+.env.batch.prod
+.env.*.prod
+!.env.*.example
+.envrc
+.pip-cache/
+
+# Logs and local dev files
+logs/
+*.log
+*.sqlite3
+
+# VS Code and JetBrains settings
+.vscode/
+.idea/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Docker-related files
+docker-compose.override.yml
+.dockerignore
+*.tar
+*.img
+
+# Database and migrations
+db.sqlite3
+alembic/versions/
+
+# Pytest and coverage reports
+htmlcov/
+.coverage
+.cache
+.pytest_cache/
+
+# Jupyter notebooks
+.ipynb_checkpoints/
+
+# Ignore compiled Cython files
+*.so
+
+# Ignore test artifacts
+.tox/
+.nox/
+
+tmp/

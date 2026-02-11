@@ -1,0 +1,47 @@
+FROM python:3.12-slim-bookworm
+
+ARG DEBIAN_FRONTEND=noninteractive
+
+# Install base packages and MySQL client
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+    wget gnupg curl ca-certificates apt-transport-https \
+    default-mysql-client build-essential git && \
+    rm -rf /var/lib/apt/lists/*
+
+# Install cryptography dependencies (required for pymysql)
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+    libssl-dev libffi-dev && \
+    rm -rf /var/lib/apt/lists/*
+
+# Install poetry
+RUN pip install poetry==1.7.1
+RUN poetry config virtualenvs.create false
+
+WORKDIR /app
+
+# Copy only what's needed for installing dependencies first
+COPY pyproject.toml poetry.lock* ./
+
+# Install dependencies (regenerate lock file first)
+RUN rm -f poetry.lock && \
+    poetry lock && \
+    poetry install --no-root --no-interaction --only main
+
+# Copy entrypoint script
+COPY batch_entrypoint.sh /app/entrypoint.sh
+RUN chmod +x /app/entrypoint.sh
+
+# Now copy the application code
+COPY . .
+# COPY .env.batch.dev .env
+
+# Set environment variables
+ENV PYTHONPATH=/app
+
+# Use our custom entrypoint
+ENTRYPOINT ["/app/entrypoint.sh"]
+
+# By default run the job.py script
+CMD ["python", "batch/job.py"] 

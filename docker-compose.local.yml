@@ -1,0 +1,128 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: ./apps/frontend
+      dockerfile: Dockerfile.local
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./apps/frontend:/app
+      - /app/node_modules
+      - /app/.next
+    env_file:
+      - ./apps/frontend/.env.local
+    environment:
+      - NODE_ENV=local
+    networks:
+      - frontend-network
+    depends_on:
+      - backend
+
+  backend:
+    build:
+      context: ./apps/backend
+      dockerfile: Dockerfile.local
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./apps/backend:/app
+      - /app/.venv
+    env_file:
+      - ./apps/backend/.env.api.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    depends_on:
+      db:
+        condition: service_healthy
+      localstack:
+        condition: service_healthy
+
+  batch:
+    build:
+      context: ./apps/backend
+      dockerfile: Dockerfile.batch.local
+    volumes:
+      - ./apps/backend:/app
+      - /app/.venv
+    env_file:
+      - ./apps/backend/.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    depends_on:
+      db:
+        condition: service_healthy
+      localstack:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    ports:
+      - "3306:3306"
+    env_file:
+      - ./apps/backend/.env.api.local
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uuser", "-ppassword"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - backend-network
+
+  localstack:
+    image: localstack/localstack:latest
+    container_name: localstack
+    ports:
+      - "4566:4566"
+    env_file:
+      - ./apps/backend/.env.api.local
+    environment:
+      - SERVICES=s3,stepfunctions,sqs,lambda,batch,iam,logs
+      - DEFAULT_REGION=us-east-1
+      - DATA_DIR=/var/lib/localstack/data
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      - DEBUG=1
+      - PERSISTENCE=1
+      - TMPDIR=/var/lib/localstack/tmp
+      - LAMBDA_DOCKER_NETWORK=backend-network
+      - LAMBDA_EXECUTOR=docker
+    volumes:
+      - "./apps/backend/localstack:/etc/localstack/init/ready.d"
+      - "./apps/backend/tmp/localstack_data:/var/lib/localstack/data"
+      - "./deployment/dev/lambda:/workspace/lambda"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - backend-network
+
+networks:
+  backend-network:
+    driver: bridge
+    name: backend-network
+
+  frontend-network:
+    driver: bridge
+    name: frontend-network
+
+volumes:
+  mysql_data:
+    driver: local 

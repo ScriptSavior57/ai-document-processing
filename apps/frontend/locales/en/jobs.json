@@ -1,0 +1,113 @@
+{
+  "job": "Job",
+  "jobs": "Jobs",
+  "jobManagement": "Job Management",
+  "jobCode": "Job Code",
+  "name": "Name",
+  "createNewJob": "Create New Job",
+  "manageJobsAndConfigurations": "Manage jobs and their configurations",
+  "summary": "Summary",
+  "searchJobs": "Search jobs...",
+  "searchByJobNumber": "Job Number",
+  "searchByJobName": "Name",
+  "filterJobs": "Filter jobs",
+  "sortBy": "Sort by",
+  "floorName": "Floor Name",
+  "createdAt": "Created Time",
+  "wip": "Work in Progress",
+  "done": "Done",
+  "yearBuilt": "Year Built",
+  "enterJobName": "Enter job name",
+  "enterYearBuilt": "Enter year built",
+  "enterDescription": "Enter job description",
+  "deleteConfirmation": "Are you sure you want to delete this job?",
+  "fileListPage": "File List Page",
+  "drawingListPage": "Drawing List Page",
+  "figureListPage": "Figure List Page",
+  "floorListPage": "Floor List Page",
+  "roomListPage": "Room List Page",
+  "equipmentListPage": "Equipment List Page",
+  "createJob": "Create Job",
+  "editJob": "Edit Job",
+  "setupSuccess": "Setup completed successfully",
+  "setupFailed": "Setup failed",
+  "jobNotFound": "Job not found",
+  "status": {
+    "new": "New",
+    "done": "Done",
+    "wip": "In Progress"
+  },
+  "generationStatus": {
+    "label": "Analysis Status",
+    "not_generated": "Not Generated",
+    "running": "Running",
+    "success": "Success",
+    "fail": "Failed"
+  },
+  "detail": {
+    "card": {
+      "title": "Job Details",
+      "name": "Name",
+      "jobCode": "Job Code",
+      "jvmClientCode": "JVM Client Code",
+      "clientName": "Client Name",
+      "relatedBuildings": "Buildings",
+      "registrationDate": "Registration Date",
+      "generationStatus": "Analysis Status",
+      "pjc": "PJC",
+      "jobPjc": "Job-specific PJC",
+      "staff": "Staff",
+      "notAvailable": "N/A",
+      "defaultDate": "01/01/2000 00:00:00",
+      "previewButton": "Preview",
+      "downloadSummaryButton": "Summary",
+      "setupButton": "Setup",
+      "buildingDefault": "Building"
+    },
+    "page": {
+      "title": "Job Details",
+      "breadcrumbBase": "Job Management",
+      "loadingJob": "Loading job...",
+      "addFilesButton": "+ Manage Files",
+      "loadError": "Failed to load job data"
+    },
+    "masterStatus": {
+      "drawingMaster": {
+        "title": "Drawing Master",
+        "statusComplete": "Complete"
+      },
+      "figureMaster": {
+        "title": "Figure Master",
+        "statusError": "Error"
+      },
+      "floorMaster": {
+        "title": "Floor Master",
+        "statusProcessing": "Processing"
+      },
+      "roomMaster": {
+        "title": "Room Master",
+        "statusComplete": "Complete"
+      },
+      "equipmentMaster": {
+        "title": "Equipment Master",
+        "statusAddDiagram": "Please add a drawing"
+      }
+    }
+  },
+  "selectBuildings": "Select buildings",
+  "jobPjc": "Job-specific PJC",
+  "selectJobPjc": "Select job-specific PJC",
+  "selectStaff": "Select staff",
+  "setupSuccess": "Setup completed successfully",
+  "setupFailed": "Setup failed",
+  "jvmClientCode": "JVM Client Code",
+  "clientName": "Client Name",
+  "jobCodeLabel": "Job Code (alphanumeric, start with 'z')",
+  "jobCodePlaceholder": "z12345",
+  "nameLabel": "Name",
+  "pjcLabel": "PJC",
+  "loadingUsers": "Loading...",
+  "selectPjcUser": "Select PJC user",
+  "userDefault": "User",
+  "buildingLabel": "Building"
+}

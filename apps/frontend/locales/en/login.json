@@ -1,0 +1,19 @@
+{
+  "title": "AI Drawing Analysis",
+  "login": "Login",
+  "adminLogin": "Admin Login",
+  "userLogin": "User Login",
+  "emailLabel": "Email Address",
+  "emailPlaceholder": "Please enter your email address",
+  "passwordLabel": "Password",
+  "passwordPlaceholder": "Please enter your password",
+  "loginButton": "Login",
+  "loggingIn": "Logging in...",
+  "forgotPassword": "Forgot password?",
+  "forgotPasswordMessage": "Upcoming feature",
+  "loginFailed": "Login Failed",
+  "invalidCredentials": "Invalid credentials",
+  "userNotFound": "User not found",
+  "sessionExpired": "Session Expired",
+  "pleaseLoginAgain": "Please login again"
+} 

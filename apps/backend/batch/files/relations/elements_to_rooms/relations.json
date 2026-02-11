@@ -1,0 +1,22 @@
+{
+  "relation_type": "elements_to_rooms",
+  "created_at": "2025-05-30T10:30:00+09:00",
+  "relations": [
+    {
+      "element_id": "E001",
+      "room_id": "R001"
+    },
+    {
+      "element_id": "E001",
+      "room_id": "R002"
+    },
+    {
+      "element_id": "E002",
+      "room_id": "R002"
+    },
+    {
+      "element_id": "E003",
+      "room_id": "R003"
+    }
+  ]
+} 

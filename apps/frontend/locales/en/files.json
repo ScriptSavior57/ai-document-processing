@@ -1,0 +1,46 @@
+{
+  "title": "Files",
+  "fileManagement": "File Management",
+  "generateDataStructure": "Generate Data Structure",
+  "startDiagramLoading": "Start Drawing Loading",
+  "categories": {
+    "design": "Design Drawings",
+    "structure": "Structural Drawings",
+    "electrical": "Electrical Equipment Drawings",
+    "mechanical": "Mechanical Equipment Drawings",
+    "others": "Other Drawings"
+  },
+  "modal": {
+    "fileUpload": "File Upload",
+    "fileEdit": "File Edit",
+    "fileDelete": "File Delete",
+    "currentFile": "Current File",
+    "replaceFile": "Replace File (Optional)",
+    "dragAndDrop": "Drag and drop PDF files here\nor",
+    "selectFile": "Select File",
+    "selectedFiles": "Selected Files",
+    "buildingLabel": "Building",
+    "selectBuilding": "Please select a building",
+    "diagramTitle": "Drawing Type",
+    "selectDiagramTitle": "Select drawing type",
+    "chooseFiles": "Choose Files",
+    "noFileChosen": "No File Chosen",
+    "upload": "Upload",
+    "change": "Change",
+    "delete": "Delete",
+    "deleteConfirmation": "Are you sure you want to delete the selected file?",
+    "onlyPdfAllowed": "Only PDF files are allowed for upload."
+  },
+  "empty": "No files found",
+  "noBuildings": "No buildings associated with this project",
+  "uploadSuccess": "File uploaded successfully",
+  "uploadFailed": "Failed to upload file",
+  "updateSuccess": "File updated successfully",
+  "updateFailed": "Failed to update file",
+  "deleteSuccess": "File deleted successfully",
+  "deleteFailed": "Failed to delete file",
+  "loading": {
+    "uploadTitle": "Uploading Files",
+    "uploadDescription": "Please wait while files are being uploaded."
+  }
+}

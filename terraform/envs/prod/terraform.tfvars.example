@@ -1,0 +1,49 @@
+# Deploy parameter
+region      = "ap-northeast-1"
+aws_profile = ""
+environment = "dev" # dev or prod
+
+# RDS (MySQL)
+rds_instance_type   = "db.t4g.micro"
+is_rds_available_ha = false
+
+# ECS Fargate 
+# Frontend
+frontend_container_cpu     = 512
+frontend_container_memory  = 1024
+frontend_min_container_num = 1
+frontend_max_container_num = 2
+frontend_container_port    = 8000
+# Backend
+backend_container_cpu     = 512
+backend_container_memory  = 1024
+backend_min_container_num = 1
+backend_max_container_num = 2
+backend_container_port    = 8000
+
+# Batch container name
+batch_containers = [
+  { id = 1, name = "diagram-inference", is_use_gpu = true,  env = "s3" },
+  { id = 2, name = "detection"        , is_use_gpu = true,  env = "s3" },
+  { id = 3, name = "table-extract"    , is_use_gpu = false, env = "s3" },
+  { id = 4, name = "model-strucutrer" , is_use_gpu = false, env = "s3" },
+  { id = 5, name = "db-importer"      , is_use_gpu = false, env = "rds"},
+]
+
+# Loadbalancer
+domain_name     = "xxx.blueprint-analyze.com"
+frontend_domain = "xxx.blueprint-analyze.com"
+backend_domain  = "api.xxx.blueprint-analyze.com"
+# グローバルIPからの接続を許可
+# 本番環境ではfalseにする
+is_allow_global_access = true
+
+# Azure
+azure_subscription_id     = ""
+azure_tenant_id           = ""
+azure_sp_appid            = ""
+azure_sp_secret           = ""
+is_use_azure_ai_free_plan = false
+
+# Backent Secret
+jwt_hs256_secret_key = "1y0u9T1dgqCON6XalslXimLtAE7D1o-JYvzSxKzg_ds"

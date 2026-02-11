@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  frontend:
+    image: app-frontend:latest
+    build:
+      context: ./apps/frontend
+      dockerfile: Dockerfile.dev
+      args:
+        - NEXT_PUBLIC_BACKEND_API_URL=${NEXT_PUBLIC_BACKEND_API_URL}
+        - NEXT_PUBLIC_COOKIE_NAME=${NEXT_PUBLIC_COOKIE_NAME}
+        - NEXT_TELEMETRY_DISABLED=${NEXT_TELEMETRY_DISABLED}
+        - PORT=${PORT}
+        - NODE_ENV=${NODE_ENV}
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+    networks:
+      - frontend-network
+    depends_on:
+      - backend
+
+  backend:
+    image: app-api:latest
+    build:
+      context: ./apps/backend
+      dockerfile: Dockerfile.dev
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./apps/backend:/app
+      - /app/.venv  
+    env_file:
+      - ./apps/backend/.env.api.dev
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+
+  # batch:
+  #   build:
+  #     context: ./apps/backend
+  #     dockerfile: Dockerfile.batch.dev
+  #   environment:
+  #     - PYTHONPATH=/app
+  #     - PYTHONDONTWRITEBYTECODE=1
+  #     - PYTHONUNBUFFERED=1
+  #   networks:
+  #     - backend-network
+
+networks:
+  backend-network:
+    driver: bridge
+  frontend-network:
+    driver: bridge

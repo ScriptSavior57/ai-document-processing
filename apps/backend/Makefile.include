@@ -1,0 +1,71 @@
+# Legacy commands from original Makefile
+be-build:
+	@cd apps/backend && docker compose -f docker-compose.dev.yml build
+
+be-dev:
+	@cd apps/backend && docker compose -f docker-compose.dev.yml up
+
+be-dev-d:
+	@cd apps/backend && docker compose -f docker-compose.dev.yml up -d
+
+be-ps:
+	@cd apps/backend && docker compose -f docker-compose.dev.yml ps
+
+be-open:
+	@open http://localhost:8000/docs
+
+be-logs:
+	@cd apps/backend && docker compose -f docker-compose.dev.yml logs -f backend
+
+be-stop:
+	@cd apps/backend && docker compose -f docker-compose.dev.yml stop
+
+be-down:
+	@cd apps/backend && docker compose -f docker-compose.dev.yml down
+
+be-down-v:
+	@cd apps/backend && docker compose -f docker-compose.dev.yml down -v
+
+be-format:
+	@cd apps/backend && docker compose -f docker-compose.dev.yml run --rm backend poetry run ruff format app
+
+be-lint:
+	@cd apps/backend && docker compose -f docker-compose.dev.yml run --rm backend poetry run ruff check app
+
+be-lint-fix:
+	@cd apps/backend && docker compose -f docker-compose.dev.yml run --rm backend poetry run ruff check --fix app
+
+be-check:
+	@cd apps/backend && docker compose -f docker-compose.dev.yml run --rm backend poetry run mypy app
+
+be-test:
+	@cd apps/backend && docker compose -f docker-compose.dev.yml run --rm backend poetry run pytest -s \
+	$(if $(COVERAGE),--cov=app --cov-report=$(if $(HTML),html,term-missing),) $(ARGS)
+
+be-coverage:
+	@$(MAKE) be-test COVERAGE=1 HTML=1
+
+be-docs:
+	@cd apps/backend && docker compose -f docker-compose.dev.yml run --rm backend poetry run python -c "from app.main import app; print(app.openapi())" > openapi.json
+	@cd apps/backend && open http://0.0.0.0:8000/docs
+
+be-migrate-fix:
+	@cd apps/backend && \
+	HEADS=$$(docker compose -f docker-compose.dev.yml run --rm backend poetry run alembic heads --verbose | grep "Rev:" | awk '{print $$2}') && \
+	COUNT=$$(echo $$HEADS | wc -w) && \
+	if [ $$COUNT -gt 1 ]; then \
+		echo "⚠️  Multiple Alembic heads detected! Merging..."; \
+		docker compose -f docker-compose.dev.yml run --rm backend poetry run alembic merge -m "Auto-merge Alembic heads" $$HEADS; \
+		echo "✅ Alembic heads merged successfully."; \
+	else \
+		echo "✅ No migration conflicts detected."; \
+	fi
+
+be-upgrade-head:
+	@cd apps/backend && docker compose -f docker-compose.dev.yml run --rm backend poetry run alembic upgrade head
+
+be-migrate:
+	@cd apps/backend && docker compose -f docker-compose.dev.yml run --rm backend poetry run alembic revision --autogenerate -m "$(name)"
+
+be-downgrade-one:
+	@cd apps/backend && docker compose -f docker-compose.dev.yml run --rm backend poetry run alembic downgrade -1 

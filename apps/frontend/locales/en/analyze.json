@@ -1,0 +1,48 @@
+{
+  "title": "Drawing Analysis and Data Structure Extraction",
+  "extractionOverview": "Extraction Overview",
+  "jobName": "Job Name",
+  "extractionDate": "Extraction Date",
+  "sourceFiles": "Source Files",
+  "buildings": "Building Name",
+  "fileCount": "files",
+  "design": "Design",
+  "structure": "Structure",
+  "electrical": "Electrical",
+  "mechanical": "Mechanical",
+  "other": "Other",
+  "noFiles": "No file information available",
+  "noBuildings": "No building information available",
+  "showAll": "Show all",
+  "close": "Close",
+  "description": {
+    "convertFiles": "convert uploaded files into Data structure",
+    "takesTime": "it takes time",
+    "duringAnalyzing": "during analyzing and structure procedure,",
+    "cannotUseMasterData": "you cannot use master data management"
+  },
+  "button": {
+    "startAnalyzing": "Start Analysis",
+    "analyzing": "Analyzing..."
+  },
+  "loading": {
+    "title": "Starting Analysis...",
+    "description": "Please wait a moment"
+  },
+  "dialog": {
+    "success": {
+      "title": "Analyze Started",
+      "message": "Data structure generation has been started.",
+      "okButton": "OK"
+    }
+  },
+  "toast": {
+    "startSuccess": "Analyze started successfully",
+    "startFailed": "Analyze start failed"
+  },
+  "errors": {
+    "failedToStartAnalysis": "Failed to start analysis",
+    "networkError": "Network error occurred",
+    "unexpectedError": "An unexpected error occurred"
+  }
+} 

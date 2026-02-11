@@ -1,0 +1,110 @@
+{
+  "job": "ジョブ",
+  "jobs": "ジョブ一覧",
+  "jobManagement": "ジョブ管理",
+  "jobCode": "ジョブ番号",
+  "name": "名称",
+  "createNewJob": "新規ジョブ追加",
+  "manageJobsAndConfigurations": "ジョブとその設定を管理する",
+  "summary": "概要",
+  "searchJobs": "ジョブを検索...",
+  "searchByJobNumber": "ジョブ番号",
+  "searchByJobName": "名称",
+  "filterJobs": "ジョブをフィルター",
+  "sortBy": "並び替え",
+  "floorName": "フロア名",
+  "createdAt": "作成時刻",
+  "wip": "作業中",
+  "done": "完了",
+  "yearBuilt": "建設年",
+  "enterJobName": "ジョブ名を入力",
+  "enterYearBuilt": "建設年を入力",
+  "enterDescription": "ジョブの説明を入力",
+  "deleteConfirmation": "このジョブを削除してもよろしいですか？",
+  "fileListPage": "ファイル一覧ページ",
+  "drawingListPage": "図面一覧ページ",
+  "figureListPage": "図一覧ページ",
+  "floorListPage": "フロア一覧ページ",
+  "roomListPage": "部屋一覧ページ",
+  "equipmentListPage": "設備一覧ページ",
+  "createJob": "ジョブを作成",
+  "editJob": "ジョブを編集",
+  "setupSuccess": "セットアップが成功しました",
+  "setupFailed": "セットアップに失敗しました",
+  "jobNotFound": "ジョブが見つかりません",
+  "status": {
+    "new": "新規",
+    "done": "完了",
+    "wip": "処理中"
+  },
+  "generationStatus": {
+    "label": "解析ステータス",
+    "not_generated": "未生成",
+    "running": "実行中",
+    "success": "成功",
+    "fail": "失敗"
+  },
+  "detail": {
+    "card": {
+      "title": "ジョブの詳細情報",
+      "name": "名称",
+      "jobCode": "ジョブ番号",
+      "jvmClientCode": "JVMクライアントコード",
+      "clientName": "クライアント名",
+      "relatedBuildings": "建物",
+      "generationStatus": "解析ステータス",
+      "pjc": "PJC",
+      "jobPjc": "ジョブ限定PJC",
+      "staff": "スタッフ",
+      "notAvailable": "該当なし",
+      "defaultDate": "2000/01/01 00:00:00",
+      "previewButton": "プレビュー",
+      "downloadSummaryButton": "集計サマリー",
+      "setupButton": "セットアップ",
+      "buildingDefault": "建物"
+    },
+    "page": {
+      "title": "ジョブ詳細",
+      "breadcrumbBase": "ジョブ管理",
+      "loadingJob": "ジョブを読込中...",
+      "addFilesButton": "+ ファイル管理",
+      "loadError": "ジョブデータの読み込みに失敗しました"
+    },
+    "masterStatus": {
+      "drawingMaster": {
+        "title": "図面マスタ",
+        "statusComplete": "完了"
+      },
+      "figureMaster": {
+        "title": "表マスタ",
+        "statusError": "エラー"
+      },
+      "floorMaster": {
+        "title": "フロアマスタ",
+        "statusProcessing": "処理中"
+      },
+      "roomMaster": {
+        "title": "部屋マスタ",
+        "statusComplete": "完了"
+      },
+      "equipmentMaster": {
+        "title": "設備マスタ",
+        "statusAddDiagram": "図面を追加してください"
+      }
+    }
+  },
+  "selectBuildings": "建物を選択",
+  "jobPjc": "Job限定PJC",
+  "selectJobPjc": "Job限定PJCを選択",
+  "selectStaff": "スタッフを選択",
+  "jvmClientCode": "JVMクライアントコード",
+  "clientName": "クライアント名",
+  "jobCodeLabel": "ジョブ番号 (英数字、'z'始まり)",
+  "jobCodePlaceholder": "z12345",
+  "nameLabel": "名称",
+  "pjcLabel": "PJC",
+  "loadingUsers": "読み込み中...",
+  "selectPjcUser": "PJCユーザーを選択",
+  "userDefault": "ユーザー",
+  "buildingLabel": "建物"
+}

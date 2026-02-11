@@ -1,0 +1,136 @@
+services:
+  backend:
+    container_name: api
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - backend_venv:/app/.venv
+    env_file:
+      - .env
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+      - ENVIRONMENT=development
+      - MYSQL_USER=user
+      - MYSQL_PASSWORD=password
+      - MYSQL_DATABASE=app_database
+      - MYSQL_HOST=mysql
+      - MYSQL_PORT=3306
+    entrypoint: []
+    command: 
+      bash -c "
+        for i in {1..30}; do
+          if mysqladmin ping -h mysql -P 3306 -u\"$MYSQL_USER\" -p\"$MYSQL_PASSWORD\" --protocol=TCP --silent; then
+            echo \"MySQL is ready!\"
+            break;
+          fi;
+          echo \"MySQL is not ready yet... waiting 5 seconds...\"
+          sleep 5;
+          if [ $i -eq 30 ]; then
+            echo \"Timed out waiting for MySQL\"
+            exit 1;
+          fi;
+        done &&
+        poetry run alembic upgrade head &&
+        if [ \"$ENVIRONMENT\" = \"local\" ]; then
+          echo \"🌱 Running full seeding for local environment...\"
+          poetry run python app/db/seeds/index.py
+        else
+          echo \"🌱 Running initial user seeding...\"
+          poetry run python app/db/seeds/minimal.py
+        fi &&
+        poetry run uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+      "
+
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      azurite:
+        condition: service_started
+    networks:
+      - backend-network
+
+  mysql:
+    image: mysql:8.0
+    command: >
+      --default-authentication-plugin=mysql_native_password 
+      --character-set-server=utf8mb4 
+      --collation-server=utf8mb4_unicode_ci
+      --skip-mysqlx
+      --bind-address=0.0.0.0
+      --log-bin-trust-function-creators=1
+    cap_add:
+      - SYS_NICE
+
+    environment:
+      - MYSQL_ROOT_PASSWORD=password
+      - MYSQL_DATABASE=app_database
+      - MYSQL_USER=user
+      - MYSQL_PASSWORD=password
+      - MYSQL_ROOT_HOST=%  # Allow root connections from any host
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+    networks:
+      - backend-network
+
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite
+    command: azurite-blob --blobHost 0.0.0.0 --blobPort 10000
+    ports:
+      - "10000:10000"
+    restart: unless-stopped
+    networks:
+      - backend-network
+
+  localstack:
+    image: localstack/localstack:latest
+    container_name: localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3
+      - DEFAULT_REGION=us-east-1
+      - AWS_DEFAULT_REGION=us-east-1
+      - DATA_DIR=/var/lib/localstack/data
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      - DEBUG=1
+      - PERSISTENCE=1
+      # Tell LocalStack not to mount /tmp/localstack
+      - TMPDIR=/var/lib/localstack/tmp
+    volumes:
+      - "./localstack:/etc/localstack/init/ready.d"
+      - ./tmp/localstack_data:/var/lib/localstack/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - backend-network
+
+
+volumes:
+  backend_venv:
+  mysql_data:
+
+networks:
+  backend-network:
+    name: backend-network

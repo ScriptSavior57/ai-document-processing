@@ -1,0 +1,51 @@
+FROM node:22-slim AS builder
+
+# Install pnpm
+RUN corepack enable && corepack prepare pnpm@latest --activate
+
+# Set working directory
+WORKDIR /app
+
+# Copy package files and install dependencies
+COPY package.json ./
+RUN pnpm install --no-frozen-lockfile
+
+# Copy the rest of the application code and env file
+COPY . .
+COPY .env.prod .env
+
+# Build the application
+RUN pnpm run build
+
+# Production stage with Node.js and Nginx
+FROM node:22-slim AS runner
+
+# Install pnpm
+RUN corepack enable && corepack prepare pnpm@latest --activate
+
+# Install nginx and supervisor
+RUN apt-get update && apt-get install -y nginx curl && rm -rf /var/lib/apt/lists/*
+
+# Set working directory
+WORKDIR /app
+
+# Copy standalone build from builder
+COPY --from=builder /app/.next/standalone ./
+COPY --from=builder /app/.next/static ./.next/static
+COPY --from=builder /app/public ./public
+
+# Configure nginx
+# Remove default nginx config and add our custom one
+RUN rm -f /etc/nginx/sites-enabled/default
+COPY nginx-proxy.conf /etc/nginx/sites-available/nextjs
+RUN ln -s /etc/nginx/sites-available/nextjs /etc/nginx/sites-enabled/
+
+# Create entrypoint script
+COPY docker-entrypoint.sh /usr/local/bin/
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+
+# Expose port
+EXPOSE 3000
+
+# Use our custom entrypoint
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"] 

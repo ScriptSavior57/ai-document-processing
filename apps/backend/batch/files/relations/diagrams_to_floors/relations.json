@@ -1,0 +1,17 @@
+{
+  "relation_type": "drawing_to_floor",
+  "relations": [
+    {
+      "source_id": "00000001",
+      "target_id": "F001",
+      "bbox": null,
+      "thumbnail_path": null
+    },
+    {
+      "source_id": "00000002",
+      "target_id": "F002",
+      "bbox": null,
+      "thumbnail_path": null
+    }
+  ]
+}

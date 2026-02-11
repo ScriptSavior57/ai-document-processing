@@ -1,0 +1,64 @@
+name: Frontend CI
+
+on:
+  pull_request:
+    paths:
+      - 'apps/frontend/**'
+      - '.github/workflows/frontend-ci.yml'
+    branches:
+      - develop
+
+permissions:
+  contents: read
+
+jobs:
+    ci:
+      runs-on: ubuntu-latest
+  
+      steps:
+        - uses: actions/checkout@v4
+
+        - name: Set up pnpm
+          uses: pnpm/action-setup@v4
+          with:
+            version: 10
+
+        - name: Set up Node.js
+          uses: actions/setup-node@v4
+          with:
+            node-version: '22'
+  
+        - name: Install dependencies
+          run: |
+            corepack enable
+            pnpm install
+          working-directory: apps/frontend
+  
+        - name: Lint code
+          run: pnpm lint
+          working-directory: apps/frontend
+
+        # - name: Run unit & snapshot tests
+        #   run: pnpm test
+        #   working-directory: apps/frontend
+  
+        - name: Build Next.js
+          run: pnpm build
+          working-directory: apps/frontend
+          env: 
+            NEXT_PUBLIC_BACKEND_API_URL: ${{ env.NEXT_PUBLIC_BACKEND_API_URL }}
+            NEXT_TELEMETRY_DISABLED: 1
+            PORT: 3000
+            NEXT_PUBLIC_COOKIE_NAME: app_cookie
+  
+        - name: Start production server
+          run: |
+            pnpm start &
+            sleep 5
+            if curl --fail http://localhost:3000/api/health; then
+              echo "Frontend is running"
+            else
+              echo "Frontend is not running"
+              exit 1
+            fi
+          working-directory: apps/frontend

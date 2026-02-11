@@ -1,0 +1,37 @@
+{
+  "relation_type": "drawing_to_room",
+  "relations": [
+    {
+      "source_id": "00000001",
+      "target_id": "R001",
+      "contour_points_pt": [100, 100, 400, 100, 400, 300, 100, 300],
+      "bbox": null,
+      "background_image_size": {"width": 1200, "height": 800},
+      "background_image_path": "P00001/extracted/rooms/thumbnails/00000001_R001.png"
+    },
+    {
+      "source_id": "00000001",
+      "target_id": "R002",
+      "contour_points_pt": [450, 100, 800, 100, 800, 400, 450, 400],
+      "bbox": null,
+      "background_image_size": {"width": 1200, "height": 800},
+      "background_image_path": "P00001/extracted/rooms/thumbnails/00000001_R002.png"
+    },
+    {
+      "source_id": "00000002",
+      "target_id": "R003",
+      "contour_points_pt": [200, 50, 600, 50, 600, 150, 200, 150],
+      "bbox": null,
+      "background_image_size": {"width": 1200, "height": 800},
+      "background_image_path": "P00001/extracted/rooms/thumbnails/00000002_R003.png"
+    },
+    {
+      "source_id": "00000002",
+      "target_id": "R004",
+      "contour_points_pt": [700, 200, 1000, 200, 1000, 500, 700, 500],
+      "bbox": null,
+      "background_image_size": {"width": 1200, "height": 800},
+      "background_image_path": "P00001/extracted/rooms/thumbnails/00000002_R004.png"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+FROM python:3.12-slim-bookworm
+
+ARG DEBIAN_FRONTEND=noninteractive
+
+# Install base packages and MySQL client (for wait script only)
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+    wget gnupg curl ca-certificates apt-transport-https \
+    default-mysql-client build-essential && \
+    rm -rf /var/lib/apt/lists/*
+
+# Install cryptography dependencies (required for pymysql)
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+    libssl-dev libffi-dev && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN pip install poetry
+
+# Configure Poetry to create virtualenvs in project directory
+RUN poetry config virtualenvs.in-project true
+
+WORKDIR /app
+ENV PYTHONPATH=/app
+
+# Copy environment file for dev
+# COPY .env.api.dev .env
+
+# Copy poetry configuration
+COPY pyproject.toml poetry.lock* ./
+
+# Install dependencies in virtual environment
+RUN poetry install --no-root
+
+# Copy application code
+COPY . .
+
+# Make scripts executable
+RUN chmod +x docker-entrypoint-dbdebug.sh
+
+# Expose port
+EXPOSE 8000
+
+# Use our custom entrypoint
+ENTRYPOINT ["/app/docker-entrypoint-dbdebug.sh"]
+
+
+# Command to run the application with gunicorn in development mode
+CMD ["poetry", "run", "gunicorn", "app.main:app", "--workers", "2", "--worker-class", "uvicorn.workers.UvicornWorker", "--bind", "0.0.0.0:8000"] 

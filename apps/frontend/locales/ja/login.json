@@ -1,0 +1,19 @@
+{
+  "title": "AI図面解析",
+  "login": "ログイン",
+  "adminLogin": "管理者ログイン",
+  "userLogin": "ユーザーログイン",
+  "emailLabel": "メールアドレス",
+  "emailPlaceholder": "メールアドレスを入力してください",
+  "passwordLabel": "パスワード",
+  "passwordPlaceholder": "パスワードを入力してください",
+  "loginButton": "ログイン",
+  "loggingIn": "ログイン中...",
+  "forgotPassword": "パスワードを忘れましたか？",
+  "forgotPasswordMessage": "近日公開予定の機能です",
+  "loginFailed": "ログインに失敗しました",
+  "invalidCredentials": "ユーザー名またはパスワードが間違っています",
+  "userNotFound": "ユーザーが見つかりません",
+  "sessionExpired": "セッションの有効期限が切れました",
+  "pleaseLoginAgain": "再度ログインしてください"
+} 

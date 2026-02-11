@@ -1,0 +1,39 @@
+{
+  "id": "FIG001",
+  "name": "設備リスト1",
+  "columns": [
+    "番号",
+    "盤名称",
+    "重量(kg)",
+    "盤高さ"
+  ],
+  "records": [
+    {
+      "cells": [
+        "A-1",
+        "エアコン",
+        "50",
+        "2.0m"
+      ]
+    },
+    {
+      "cells": [
+        "A-2",
+        "換気扇",
+        "15",
+        "0.3m"
+      ]
+    },
+    {
+      "cells": [
+        "L-1",
+        "照明器具",
+        "5",
+        "0.1m"
+      ]
+    }
+  ],
+  "column_with_code": "番号",
+  "extracted_type": "凡例",
+  "uploaded_drawing_type": "structure"
+}

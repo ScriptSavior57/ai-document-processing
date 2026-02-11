@@ -1,0 +1,61 @@
+{
+    "Comment": "Batch processing only for batch 5",
+    "StartAt": "SendStartNotificationBatch5",
+    "States": {
+      "SendStartNotificationBatch5": {
+        "Type": "Task",
+        "Resource": "arn:aws:states:::sqs:sendMessage",
+        "Parameters": {
+          "QueueUrl": "arn:aws:sqs:eu-north-1:207501619476:batchSQS",##needs to change 
+          "MessageBody": {
+            "generate_id.$": "$.generate_id",
+            "batch_code": "batch_5",
+            "type": "start",
+            "timestamp.$": "$$.State.EnteredTime"
+          }
+        },
+        "Next": "RunBatch5"
+      },
+      "RunBatch5": {
+        "Type": "Task",
+        "Resource": "",##also here this is the actual job of the batch
+        "Catch": [
+          {
+            "ErrorEquals": ["States.ALL"],
+            "Next": "SendFailNotificationBatch5"
+          }
+        ],
+        "Next": "SendSuccessNotificationBatch5"
+      },
+      "SendSuccessNotificationBatch5": {
+        "Type": "Task",
+        "Resource": "arn:aws:states:::sqs:sendMessage",
+        "Parameters": {
+          "QueueUrl": "arn:aws:sqs:eu-north-1:207501619476:batchSQS",
+          "MessageBody": {
+            "generate_id.$": "$.generate_id",
+            "batch_code": "batch_5",
+            "type": "success",
+            "timestamp.$": "$$.State.EnteredTime"
+          }
+        },
+        "End": true
+      },
+      "SendFailNotificationBatch5": {
+        "Type": "Task",
+        "Resource": "arn:aws:states:::sqs:sendMessage",
+        "Parameters": {
+          "QueueUrl": "arn:aws:sqs:eu-north-1:207501619476:batchSQS",
+          "MessageBody": {
+            "generate_id.$": "$.generate_id",
+            "batch_code": "batch_5",
+            "type": "fail",
+            "timestamp.$": "$$.State.EnteredTime",
+            "error.$": "$.Error"
+          }
+        },
+        "End": true
+      }
+    }
+  }
+  

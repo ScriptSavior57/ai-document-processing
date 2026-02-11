@@ -1,0 +1,17 @@
+
+{
+  "relation_type": "floors_to_rooms",
+  "relations": [
+    {
+      "floor_id": "F001",
+      "room_id": "R001",
+      "bbox": {
+        "x": 100,
+        "y": 200,
+        "width": 200,
+        "height": 200
+      },
+      "thumbnail_path": "old/path/to/thumbnail.png"
+    }
+  ]
+}

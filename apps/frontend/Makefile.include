@@ -1,0 +1,36 @@
+# Legacy commands from original Makefile
+fe-build:
+	@cd apps/frontend && docker compose -f docker-compose.dev.yml build
+
+fe-dev:
+	@cd apps/frontend && docker compose -f docker-compose.dev.yml up
+
+fe-dev-d:
+	@cd apps/frontend && docker compose -f docker-compose.dev.yml up -d
+
+fe-ps:
+	@cd apps/frontend && docker compose -f docker-compose.dev.yml ps
+
+fe-logs:
+	@cd apps/frontend && docker compose -f docker-compose.dev.yml logs -f frontend
+
+fe-stop:
+	@cd apps/frontend && docker compose -f docker-compose.dev.yml stop
+
+fe-down:
+	@cd apps/frontend && docker compose -f docker-compose.dev.yml down
+
+fe-down-v:
+	@cd apps/frontend && docker compose -f docker-compose.dev.yml down -v
+
+fe-open:
+	@open http://localhost:3000
+
+fe-prod-build:
+	@cd apps/frontend && docker compose -f docker-compose.prod.yml build
+
+fe-prod-up:
+	@cd apps/frontend && docker compose -f docker-compose.prod.yml up -d
+
+fe-prod-down:
+	@cd apps/frontend && docker compose -f docker-compose.prod.yml down 

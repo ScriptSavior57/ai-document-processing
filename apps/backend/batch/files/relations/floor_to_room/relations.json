@@ -1,0 +1,65 @@
+{
+  "relation_type": "floor_to_room",
+  "relations": [
+    {
+      "source_id": "F001",
+      "target_id": "R001",
+      "bbox": {
+        "top_left": {
+          "x": 700,
+          "y": 533.33
+        },
+        "bottom_right": {
+          "x": 1229.17,
+          "y": 1008.33
+        }
+      },
+      "thumbnail_path": "P00001/extracted/rooms/thumbnails/R001.png"
+    },
+    {
+      "source_id": "F001",
+      "target_id": "R002",
+      "bbox": {
+        "top_left": {
+          "x": 370.83,
+          "y": 1545.83
+        },
+        "bottom_right": {
+          "x": 683.33,
+          "y": 1958.33
+        }
+      },
+      "thumbnail_path": "P00001/extracted/rooms/thumbnails/R002.png"
+    },
+    {
+      "source_id": "F001",
+      "target_id": "R003",
+      "bbox": {
+        "top_left": {
+          "x": 100,
+          "y": 100
+        },
+        "bottom_right": {
+          "x": 400,
+          "y": 300
+        }
+      },
+      "thumbnail_path": "P00001/extracted/rooms/thumbnails/R003.png"
+    },
+    {
+      "source_id": "F002",
+      "target_id": "R004",
+      "bbox": {
+        "top_left": {
+          "x": 500,
+          "y": 400
+        },
+        "bottom_right": {
+          "x": 800,
+          "y": 700
+        }
+      },
+      "thumbnail_path": "P00001/extracted/rooms/thumbnails/R004.png"
+    }
+  ]
+} 

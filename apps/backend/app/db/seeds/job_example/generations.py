@@ -1,0 +1,41 @@
+from app.db.models.generation import Generation
+
+generations: list[Generation] = [
+    {
+        "id": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+        "job_id": "11111111-1111-1111-1111-111111111111",
+        "launched_at": "2024-01-01 10:00:00",
+        "batch_1_status": "SUCCESS",
+        "batch_1_updated_at": "2024-01-01 10:05:00",
+        "batch_2_status": "SUCCESS",
+        "batch_2_updated_at": "2024-01-01 10:10:00",
+        "batch_3_status": "SUCCESS",
+        "batch_3_updated_at": "2024-01-01 10:15:00",
+        "batch_4_status": "SUCCESS",
+        "batch_4_updated_at": "2024-01-01 10:20:00",
+        "batch_5_status": "SUCCESS",
+        "batch_5_updated_at": "2024-01-01 10:25:00",
+        "created_at": "2024-01-01 00:00:00",
+        "updated_at": "2024-01-01 10:25:00",
+        "deleted_at": None,
+    },
+    {
+        "id": "dddddddd-dddd-dddd-dddd-dddddddddddd",
+        "job_id": "11111111-1111-1111-1111-111111111111",
+        "launched_at": "2024-01-02 10:00:00",
+        "batch_1_status": "SUCCESS",
+        "batch_1_updated_at": "2024-01-02 10:05:00",
+        "batch_2_status": "SUCCESS",
+        "batch_2_updated_at": "2024-01-02 10:10:00",
+        "batch_3_status": "SUCCESS",
+        "batch_3_updated_at": "2024-01-02 10:15:00",
+        "batch_4_status": "SUCCESS",
+        "batch_4_updated_at": "2024-01-02 10:20:00",
+        "batch_5_status": "SUCCESS",
+        "batch_5_updated_at": "2024-01-02 10:25:00",
+        "created_at": "2024-01-02 00:00:00",
+        "updated_at": "2024-01-02 10:25:00",
+        "deleted_at": None,
+    },
+]
+

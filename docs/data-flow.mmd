@@ -1,0 +1,32 @@
+%% Data Flow Diagram for Document Analysis & Visualization Platform
+flowchart LR
+  subgraph FE [Frontend]
+    A[User Browser]
+    B[Next.js App]
+  end
+
+  subgraph BE [Backend]
+    C[FastAPI API (/api/v1)]
+    D[Worker / Batch / Step Functions]
+    E[MySQL Database]
+    F[Azure Document Intelligence]
+    G[AWS S3 / Azure Blob Storage]
+  end
+
+  A -->|Upload PDF / Interact| B
+  B -->|REST API| C
+  C -->|Store file| G
+  C -->|Enqueue / Trigger| D
+  D -->|Call| F
+  F -->|OCR results| D
+  D -->|Persist structured data| E
+  D -->|Store analysis output| G
+  C -->|Query| E
+  E -->|Data| B
+
+  classDef cloud fill:#f3f4f6,stroke:#111,stroke-width:1px
+  class F,G cloud
+
+  %% Notes
+  click F "#" "Azure Document Intelligence (Form Recognizer)"
+  click G "#" "S3 / Blob Storage"

@@ -1,0 +1,33 @@
+# LocalStack環境用の設定
+environment = "local"
+project_name = "app-project"
+
+# LocalStack endpoint
+localstack_endpoint = "http://localhost:4566"
+
+# Lambda設定
+lambda_function_name = "batch-listener"
+lambda_zip_path = "../../deployment/dev/lambda/batch-listener.zip"
+lambda_runtime = "python3.9"
+lambda_timeout = 60
+lambda_memory_size = 256
+
+# MySQL設定（Docker network内のホスト名）
+mysql_host = "db"
+mysql_port = "3306"
+mysql_database = "app_database"
+mysql_user = "user"
+mysql_password = "password"
+
+# SQS設定
+sqs_queue_name = "batchSQS"
+sqs_visibility_timeout = 300
+sqs_message_retention_seconds = 1209600
+
+# Step Functions設定
+step_function_name = "file-processing-pipeline"
+
+# AWS Batch設定
+batch_compute_environment_name = "app-project-batch-compute"
+batch_job_queue_name = "app-project-batch-queue"
+batch_job_definition_name = "app-project-batch-job"

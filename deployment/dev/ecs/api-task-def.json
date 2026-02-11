@@ -1,0 +1,121 @@
+{
+    "containerDefinitions": [
+        {
+            "name": "app-api",
+            "image": "<registry>/app-api:latest",
+            "cpu": 0,
+            "portMappings": [
+                {
+                    "name": "app-project-api-8000-tcp",
+                    "containerPort": 8000,
+                    "hostPort": 8000,
+                    "protocol": "tcp"
+                }
+            ],
+            "essential": true,
+            "environment": [
+                {
+                    "name": "ENVIRONMENT",
+                    "value": "development"
+                },
+                {
+                    "name": "MYSQL_DATABASE",
+                    "value": "app_database"
+                },
+                {
+                    "name": "MYSQL_USER",
+                    "value": "root"
+                },
+                {
+                    "name": "MYSQL_PASSWORD",
+                    "value": "CHANGE_ME"
+                },
+                {
+                    "name": "MYSQL_HOST",
+                    "value": "your-db-host"
+                },
+                {
+                    "name": "MYSQL_PORT",
+                    "value": "3306"
+                },
+                {
+                    "name": "AWS_REGION",
+                    "value": "us-east-1"
+                },
+                {
+                    "name": "AWS_ACCESS_KEY_ID",
+                    "value": "YOUR_AWS_ACCESS_KEY_ID"
+                },
+                {
+                    "name": "AWS_SECRET_ACCESS_KEY",
+                    "value": "YOUR_AWS_SECRET_ACCESS_KEY"
+                },
+                {
+                    "name": "AWS_S3_BUCKET_PDF_FILES",
+                    "value": "your-pdf-files-bucket"
+                },
+                {
+                    "name": "AWS_S3_BUCKET_STRUCTURED_DATA",
+                    "value": "your-structured-data-bucket"
+                },
+                {
+                    "name": "AWS_BATCH5_JOBQUEUE",
+                    "value": "arn:aws:batch:<region>:<account-id>:job-queue/<job-queue-name>"
+                },
+                {
+                    "name": "AWS_BATCH5_JOBDEFINITION",
+                    "value": "arn:aws:batch:<region>:<account-id>:job-definition/<job-definition-name>"
+                },
+                {
+                    "name": "AWS_STEP_FUNCTIONS_ARN",
+                    "value": "arn:aws:states:<region>:<account-id>:stateMachine:<state-machine-name>"
+                },
+                {
+                    "name": "SECRET_KEY",
+                    "value": "CHANGE_ME"
+                },
+                {
+                    "name": "ALGORITHM",
+                    "value": "HS256"
+                },
+                {
+                    "name": "ACCESS_TOKEN_EXPIRE_MINUTES",
+                    "value": "30"
+                },
+                {
+                    "name": "PYTHONPATH",
+                    "value": "/app"
+                }
+            ],
+            "mountPoints": [],
+            "volumesFrom": [],
+            "logConfiguration": {
+                "logDriver": "awslogs",
+                "options": {
+                    "awslogs-group": "/ecs/app-api",
+                    "awslogs-region": "us-east-1",
+                    "awslogs-stream-prefix": "app-api"
+                },
+                "secretOptions": []
+            },
+            "systemControls": []
+        }
+    ],
+    "family": "app-api-task",
+    "taskRoleArn": "arn:aws:iam::207501619476:role/ecsTaskExecutionRole",
+    "executionRoleArn": "arn:aws:iam::207501619476:role/ecsTaskExecutionRole",
+    "networkMode": "awsvpc",
+    "volumes": [],
+    "placementConstraints": [],
+    "requiresCompatibilities": [
+        "FARGATE"
+    ],
+    "cpu": "2048",
+    "memory": "4096",
+    "tags": [
+            {
+            "key": "Name",
+            "value": "app-api-task"
+        }
+    ]
+}

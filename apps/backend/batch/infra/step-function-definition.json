@@ -1,0 +1,15 @@
+{
+  "Comment": "Step Function to run Batch5 job",
+  "StartAt": "RunBatch5",
+  "States": {
+    "RunBatch5": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::batch:submitJob.sync",
+      "Parameters": {
+        "JobName": "batch5-job-run",
+        "JobQueue": "my-job-queue",
+        "JobDefinition": "batch5-job"
+      },
+      "End": true}
+  }
+}

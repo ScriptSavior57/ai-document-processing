@@ -1,0 +1,23 @@
+{
+  "relation_type": "floors_to_rooms",
+  "created_at": "2025-05-29T10:30:00+09:00",
+  "relations": [
+    {
+      "floor_id": "F001",
+      "room_id": "R001"
+    },
+    {
+      "floor_id": "F001",
+      "room_id": "R002"
+    },
+    {
+      "floor_id": "F002",
+      "room_id": "R003"
+    }
+    ,
+    {
+      "floor_id": "F002",
+      "room_id": "R004"
+    }
+  ]
+} 

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample App</title>
+</head>
+
+<body>
+    <button onclick="fetchData()">APIからデータを取得</button>
+    <button onclick="checkHealth()">ヘルスチェック</button>
+
+    <h2>API Response</h2>
+    <pre id="apiResponse">ここに結果が表示されます</pre>
+
+    <h2>System Information</h2>
+    <table border="1">
+        <tr>
+            <td>Frontend URL</td>
+            <td id="frontendUrl">Loading...</td>
+        </tr>
+        <tr>
+            <td>Backend API URL</td>
+            <td id="backendUrl">Loading...</td>
+        </tr>
+        <tr>
+            <td>Current Time</td>
+            <td id="currentTime">Loading...</td>
+        </tr>
+        <tr>
+            <td>Connection Status</td>
+            <td id="connectionStatus">Checking...</td>
+        </tr>
+    </table>
+
+    <script src="app.js?v=1.2"></script>
+</body>
+
+</html>

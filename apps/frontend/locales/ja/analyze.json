@@ -1,0 +1,48 @@
+{
+  "title": "図面解析とデータ構造の抽出",
+  "extractionOverview": "抽出概要",
+  "jobName": "プロジェクト名",
+  "extractionDate": "抽出日",
+  "sourceFiles": "抽出元ファイル",
+  "buildings": "建物名",
+  "fileCount": "件",
+  "design": "意匠図",
+  "structure": "構造図",
+  "electrical": "電気設備図",
+  "mechanical": "機械設備図",
+  "other": "その他",
+  "noFiles": "ファイル情報がありません",
+  "noBuildings": "建物情報がありません",
+  "showAll": "すべてみる",
+  "close": "閉じる",
+  "description": {
+    "convertFiles": "アップロードされたファイルをデータ構造に変換します",
+    "takesTime": "時間がかかります",
+    "duringAnalyzing": "分析と構造化の処理中は、",
+    "cannotUseMasterData": "マスターデータ管理を使用できません"
+  },
+  "button": {
+    "startAnalyzing": "解析開始",
+    "analyzing": "解析中..."
+  },
+  "loading": {
+    "title": "解析を開始しています...",
+    "description": "しばらくお待ちください"
+  },
+  "dialog": {
+    "success": {
+      "title": "解析を開始しました",
+      "message": "データ構造の抽出が開始されました。",
+      "okButton": "OK"
+    }
+  },
+  "toast": {
+    "startSuccess": "解析を開始しました",
+    "startFailed": "解析開始に失敗しました"
+  },
+  "errors": {
+    "failedToStartAnalysis": "分析の開始に失敗しました",
+    "networkError": "ネットワークエラーが発生しました",
+    "unexpectedError": "予期しないエラーが発生しました"
+  }
+} 

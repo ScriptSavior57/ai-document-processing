@@ -1,0 +1,86 @@
+{
+  "relation_type": "drawings_to_figures",
+  "created_at": "2025-05-08T10:30:00+09:00",
+  "relations": [
+    {
+      "source_id": "FIG001",
+      "target_id": "D001",
+      "bbox": {
+        "top_left": {
+          "x": 100.5,
+          "y": 200.0
+        },
+        "bottom_right": {
+          "x": 300.5,
+          "y": 400.0
+        }
+      },
+      "thumbnail_path": "thumbnail_images/drawings_to_figures/D001_to_FIG001.png",
+      "background_image_size": {
+        "width": 1920,
+        "height": 1080
+      },
+      "background_image_path": "drawings/backgrounds/D001.jpg",
+      "bbox_pt": {
+        "top_left": {
+          "x": 100.5,
+          "y": 200.0
+        },
+        "bottom_right": {
+          "x": 300.5,
+          "y": 400.0
+        }
+      },
+      "bbox_relative": {
+        "top_left": {
+          "x": 0.052343750,
+          "y": 0.185185185
+        },
+        "bottom_right": {
+          "x": 0.156510417,
+          "y": 0.370370370
+        }
+      }
+    },
+    {
+      "source_id": "FIG002",
+      "target_id": "D001",
+      "bbox": {
+        "top_left": {
+          "x": 350.0,
+          "y": 200.0
+        },
+        "bottom_right": {
+          "x": 550.0,
+          "y": 400.0
+        }
+      },
+      "thumbnail_path": "thumbnail_images/drawings_to_figures/D001_to_FIG002.png",
+      "background_image_size": {
+        "width": 1920,
+        "height": 1080
+      },
+      "background_image_path": "drawings/backgrounds/D001.jpg",
+      "bbox_pt": {
+        "top_left": {
+          "x": 350.0,
+          "y": 200.0
+        },
+        "bottom_right": {
+          "x": 550.0,
+          "y": 400.0
+        }
+      },
+      "bbox_relative": {
+        "top_left": {
+          "x": 0.182291667,
+          "y": 0.185185185
+        },
+        "bottom_right": {
+          "x": 0.286458333,
+          "y": 0.370370370
+        }
+      }
+    }
+  ]
+}

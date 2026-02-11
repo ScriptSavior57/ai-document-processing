@@ -1,0 +1,50 @@
+{
+  "relation_type": "element_to_figure",
+  "relations": [
+    {
+      "source_id": "E001",
+      "target_id": "FIG001",
+      "bbox": {
+        "top_left": {
+          "x": 100,
+          "y": 100
+        },
+        "bottom_right": {
+          "x": 300,
+          "y": 200
+        }
+      },
+      "thumbnail_path": "P00001/extracted/figures/thumbnails/E001_FIG001.png"
+    },
+    {
+      "source_id": "E001",
+      "target_id": "FIG002",
+      "bbox": {
+        "top_left": {
+          "x": 400,
+          "y": 100
+        },
+        "bottom_right": {
+          "x": 600,
+          "y": 200
+        }
+      },
+      "thumbnail_path": "P00001/extracted/figures/thumbnails/E001_FIG002.png"
+    },
+    {
+      "source_id": "E002",
+      "target_id": "FIG002",
+      "bbox": {
+        "top_left": {
+          "x": 100,
+          "y": 300
+        },
+        "bottom_right": {
+          "x": 300,
+          "y": 400
+        }
+      },
+      "thumbnail_path": "P00001/extracted/figures/thumbnails/E002_FIG002.png"
+    }
+  ]
+} 

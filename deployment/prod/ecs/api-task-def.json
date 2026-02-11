@@ -1,0 +1,85 @@
+{
+    "family": "app-project-app-task",
+    "networkMode": "awsvpc",
+    "requiresCompatibilities": [
+        "FARGATE"
+    ],
+    "cpu": "2048",
+    "memory": "4096",
+    "executionRoleArn": "arn:aws:iam::207501619476:role/ecsTaskExecutionRole",
+    "containerDefinitions": [
+        {
+            "name": "app-project-api",
+            "image": "207501619476.dkr.ecr.ap-northeast-1.amazonaws.com/app-project-api:0.1.0",
+            "portMappings": [
+                {
+                    "containerPort": 8000,
+                    "hostPort": 8000,
+                    "protocol": "tcp"
+                }
+            ],
+            "environment": [
+                {
+                    "name": "ENVIRONMENT",
+                    "value": "prod"
+                },
+                {
+                    "name": "MYSQL_USER",
+                    "value": "**"
+                },
+                {
+                    "name": "MYSQL_PASSWORD",
+                    "value": "**"
+                },
+                {
+                    "name": "MYSQL_DATABASE",
+                    "value": "**"
+                },
+                {
+                    "name": "MYSQL_HOST",
+                    "value": "**"
+                },
+                {
+                    "name": "MYSQL_PORT",
+                    "value": "**"
+                },
+                {
+                    "name": "AWS_REGION",
+                    "value": "**"
+                },
+                {
+                    "name": "AWS_ACCESS_KEY_ID",
+                    "value": "**"
+                },
+                {
+                    "name": "AWS_SECRET_ACCESS_KEY",
+                    "value": "**"
+                },
+                {
+                    "name": "AWS_S3_BUCKET_PDF_FILES",
+                    "value": "**"
+                },
+                {
+                    "name": "AWS_S3_BUCKET_STRUCTURED_DATA",
+                    "value": "**"
+                },
+                {
+                    "name": "AWS_ENDPOINT_URL",
+                    "value": "**"
+                },
+                {
+                    "name": "SECRET_KEY",
+                    "value": "**"
+                },
+                {
+                    "name": "ALGORITHM",
+                    "value": "**"
+                },
+                {
+                    "name": "ACCESS_TOKEN_EXPIRE_MINUTES",
+                    "value": "**"
+                }
+            ]
+        }
+    ]
+}

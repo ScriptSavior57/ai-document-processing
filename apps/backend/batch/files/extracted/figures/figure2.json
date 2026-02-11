@@ -1,0 +1,39 @@
+{
+  "id": "FIG002",
+  "name": "配電盤リスト",
+  "columns": [
+    "記号",
+    "名称",
+    "型式",
+    "容量"
+  ],
+  "records": [
+    {
+      "cells": [
+        "P-1",
+        "分電盤",
+        "DP-100",
+        "30A"
+      ]
+    },
+    {
+      "cells": [
+        "P-2",
+        "制御盤",
+        "CP-200",
+        "50A"
+      ]
+    },
+    {
+      "cells": [
+        "P-3",
+        "動力盤",
+        "MP-300",
+        "100A"
+      ]
+    }
+  ],
+  "column_with_code": "記号",
+  "extracted_type": "設備リスト",
+  "uploaded_drawing_type": "structure"
+}

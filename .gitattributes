@@ -1,0 +1,59 @@
+# Set default behavior to automatically normalize line endings
+* text=auto
+
+# Force shell scripts to always use LF line endings (critical for Docker containers)
+*.sh text eol=lf
+
+# Force batch scripts to always use CRLF line endings
+*.{cmd,[cC][mM][dD]} text eol=crlf
+*.{bat,[bB][aA][tT]} text eol=crlf
+
+# Docker and configuration files should use LF
+Dockerfile* text eol=lf
+docker-compose*.yml text eol=lf
+docker-entrypoint*.sh text eol=lf
+batch_entrypoint.sh text eol=lf
+
+# Python files
+*.py text eol=lf
+
+# Web development files
+*.ts text eol=lf
+*.tsx text eol=lf
+*.js text eol=lf
+*.jsx text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.scss text eol=lf
+*.svg text eol=lf
+
+# Documentation and configuration
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.ini text eol=lf
+*.cfg text eol=lf
+*.conf text eol=lf
+
+# Terraform files
+*.tf text eol=lf
+*.tfvars text eol=lf
+
+# Makefile (critical for proper execution)
+Makefile text eol=lf
+*.mk text eol=lf
+
+# Binary files (explicitly mark as binary to prevent line ending conversion)
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.eot binary

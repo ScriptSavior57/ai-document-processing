@@ -1,0 +1,65 @@
+FROM python:3.12-slim-bookworm
+
+ARG DEBIAN_FRONTEND=noninteractive
+
+# Install base packages and MySQL client
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+    wget gnupg curl ca-certificates apt-transport-https \
+    default-mysql-client build-essential git && \
+    rm -rf /var/lib/apt/lists/*
+
+# Install cryptography dependencies (required for pymysql)
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+    libssl-dev libffi-dev && \
+    rm -rf /var/lib/apt/lists/*
+
+# Install poetry
+RUN pip install poetry==1.7.1
+RUN poetry config virtualenvs.create false
+
+# Ensure boto3 and other packages are installed (for S3 access)
+RUN pip install boto3 sqlalchemy pymysql python-dotenv
+
+WORKDIR /app
+
+# Copy only what's needed for installing dependencies first
+COPY pyproject.toml poetry.lock* ./
+
+# Install dependencies
+RUN poetry install --no-root --no-interaction
+
+# Create directory for environment files
+RUN mkdir -p /app/env
+
+# Copy application code
+COPY . .
+
+# Create an entrypoint script that handles command execution properly
+RUN echo '#!/bin/bash\n\
+# Load environment variables from appropriate file\n\
+ENV_FILES=(".env.batch.local" ".env.batch.dev" ".env.batch" ".env")\n\
+for env_file in "${ENV_FILES[@]}"; do\n\
+  if [ -f "$env_file" ]; then\n\
+    echo "Using environment file: $env_file"\n\
+    export $(grep -v "^#" "$env_file" | xargs)\n\
+    break\n\
+  fi\n\
+done\n\
+\n\
+# Execute the command with python if it ends with .py\n\
+if [[ "$1" == *.py ]]; then\n\
+  exec python "$@"\n\
+else\n\
+  exec "$@"\n\
+fi\n' > /app/entrypoint.sh && chmod +x /app/entrypoint.sh
+
+# Set environment variables
+ENV PYTHONPATH=/app
+
+# Use the entrypoint script
+ENTRYPOINT ["/app/entrypoint.sh"]
+
+# By default run the job.py script with python
+CMD ["python", "batch/job.py"] 

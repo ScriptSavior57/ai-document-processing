@@ -1,0 +1,51 @@
+{
+  "relation_type": "drawing_to_element",
+  "created_at": "2025-05-27T10:30:00+09:00",
+  "relations": [
+    {
+      "source_id": "00000001",
+      "target_id": "00004496",
+      "bbox": {
+        "top_left": {
+          "x": 8640,
+          "y": 1047
+        },
+        "bottom_right": {
+          "x": 8712,
+          "y": 1156.5
+        }
+      },
+      "thumbnail_path": "P00001/extracted/elements/thumbnails/00004496.png"
+    },
+    {
+      "source_id": "00000153",
+      "target_id": "00010120",
+      "bbox": {
+        "top_left": {
+          "x": 969,
+          "y": 1971
+        },
+        "bottom_right": {
+          "x": 1006.5,
+          "y": 2008.5
+        }
+      },
+      "thumbnail_path": "P00001/extracted/elements/thumbnails/00010120.png"
+    },
+    {
+      "source_id": "00000155",
+      "target_id": "00010123",
+      "bbox": {
+        "top_left": {
+          "x": 1192.5,
+          "y": 973.5
+        },
+        "bottom_right": {
+          "x": 1230,
+          "y": 1011
+        }
+      },
+      "thumbnail_path": "P00001/extracted/elements/thumbnails/00010123.png"
+    }
+  ]
+}

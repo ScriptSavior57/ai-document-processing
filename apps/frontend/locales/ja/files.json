@@ -1,0 +1,47 @@
+{
+  "title": "ファイル",
+  "fileManagement": "ファイル管理",
+  "generateDataStructure": "データ構造の生成",
+  "startDiagramLoading": "図面読み込み開始",
+  "categories": {
+    "design": "意匠図",
+    "structure": "構造図",
+    "electrical": "電気設備図",
+    "mechanical": "機械設備図",
+    "others": "その他"
+  },
+  "modal": {
+    "fileUpload": "ファイルアップロード",
+    "fileEdit": "ファイルの編集",
+    "fileDelete": "ファイルの削除",
+    "currentFile": "現在のファイル",
+    "replaceFile": "ファイルを置き換える（オプション）",
+    "dragAndDrop": "ここにPDFファイルをドラッグ＆ドロップ\nまたは",
+    "selectFile": "ファイルを選択",
+    "selectedFiles": "選択されたファイル",
+    "buildingLabel": "建物",
+    "selectBuilding": "建物を選択してください",
+    "diagramTitle": "図面種別",
+    "selectDiagramTitle": "図面種別を選択してください",
+    "chooseFiles": "Choose Files",
+    "noFileChosen": "No File Chosen",
+    "upload": "アップロードする",
+    "change": "変更する",
+    "delete": "削除する",
+    "deleteConfirmation": "選択したファイルを削除してもよろしいですか？",
+    "pleaseSelectAtLeastOneFile": "少なくとも1つのファイルを選択してください",
+    "onlyPdfAllowed": "PDFファイルのみアップロード可能です。"
+  },
+  "empty": "ファイルが見つかりません",
+  "noBuildings": "この案件に関連する建物がありません",
+  "uploadSuccess": "ファイルが正常にアップロードされました",
+  "uploadFailed": "ファイルのアップロードに失敗しました",
+  "updateSuccess": "ファイルが正常に更新されました",
+  "updateFailed": "ファイルの更新に失敗しました",
+  "deleteSuccess": "ファイルが正常に削除されました",
+  "deleteFailed": "ファイルの削除に失敗しました",
+  "loading": {
+    "uploadTitle": "ファイルアップロード中",
+    "uploadDescription": "ファイルをアップロードしています。しばらくお待ちください。"
+  }
+}

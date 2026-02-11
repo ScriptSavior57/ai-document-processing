@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Screen Flow Diagram</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: false
+            }
+        });
+    </script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 40px auto;
+            max-width: 1200px;
+            padding: 0 20px;
+            background: #f5f5f5;
+        }
+        .mermaid {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>画面遷移図</h1>
+    <pre class="mermaid">
+graph TB
+    Login[ログイン画面] --> DocSelect[文書選択画面]
+    
+    DocSelect --> |募集文書| Recruit[募集文書<br>点検履歴/新規選択画面]
+    DocSelect --> |融資契約書| Loan[融資契約書<br>点検履歴/新規選択画面]
+    DocSelect --> |地域貢献応募用紙| Community[地域貢献応募用紙<br>点検履歴/新規選択画面]
+    
+    %% 募集文書フロー
+    Recruit --> |新規点検| R_Upload[ファイルアップロード]
+    Recruit --> |履歴選択| R_Inspect[目検画面]
+    R_Upload --> R_External[外部データ入力]
+    R_External --> R_Split[商品分割確認]
+    R_Split --> R_Inspect
+    R_Inspect --> |戻る| R_Inspect
+    R_Inspect --> R_PDF[PDF書き込み画面]
+    R_PDF --> R_Complete[完了画面]
+    
+    %% 融資契約書フロー
+    Loan --> |新規点検| L_Upload[ファイルアップロード]
+    Loan --> |履歴選択| L_Inspect[目検画面]
+    L_Upload --> L_Inspect
+    L_Inspect --> |戻る| L_Inspect
+    L_Inspect --> L_PDF[PDF書き込み画面]
+    L_PDF --> L_Complete[完了画面]
+    
+    %% 地域貢献応募用紙フロー
+    Community --> |新規作成| C_Upload[ファイルアップロード]
+    Community --> |履歴選択| C_Complete[完了画面]
+    C_Upload --> C_Complete
+
+    %% スタイル
+    classDef default fill:#f9f9f9,stroke:#333,stroke-width:2px
+    classDef start fill:#d4edda,stroke:#28a745
+    classDef end fill:#f8d7da,stroke:#dc3545
+    
+    class Login start
+    class R_Complete,L_Complete,C_Complete end
+    </pre>
+</body>
+</html>

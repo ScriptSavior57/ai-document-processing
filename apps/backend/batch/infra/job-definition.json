@@ -1,0 +1,11 @@
+
+{
+  "jobDefinitionName": "batch5-job",
+  "type": "container",
+  "containerProperties": {
+    "image": "207501619476.dkr.ecr.eu-north-1.amazonaws.com/batch5-job",
+    "vcpus": 1,
+    "memory": 512,
+    "command": ["python3", "app/backend/batch/job.py"]
+  }
+}

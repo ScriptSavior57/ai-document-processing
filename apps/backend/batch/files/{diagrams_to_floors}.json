@@ -1,0 +1,14 @@
+{
+  "relation_type": "drawings_to_floors",
+  "created_at": "2025-05-08T10:30:00+09:00",
+  "relations": [
+    {
+      "drawing_id": "D001",
+      "floor_id": "F001"
+    },
+    {
+      "drawing_id": "D002",
+      "floor_id": "F002"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+
+{
+  "relation_type": "floor_to_room",
+  "project_id": "550e8400-e29b-41d4-a716-446655440000",
+  "relations": [
+    {
+      "source_id": "floor-uuid-1234",
+      "target_id": "room-uuid-5678",
+      "background_image_size": {
+        "width": 2000.0,
+        "height": 1414.0
+      },
+      "background_image_path": "P00001/extracted/floors/thumbnails/floor.png",
+      "bbox_pt": {
+        "top_left": {
+          "x": 100.0,
+          "y": 200.0
+        },
+        "bottom_right": {
+          "x": 300.0,
+          "y": 400.0
+        }
+      },
+      "bbox_relative": {
+        "top_left": {
+          "x": 0.05,
+          "y": 0.14
+        },
+        "bottom_right": {
+          "x": 0.15,
+          "y": 0.28
+        }
+      }
+    }
+  ]
+}

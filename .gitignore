@@ -1,0 +1,50 @@
+# Terraform
+**/.terraform/
+**/.terraform.lock.hcl
+**/terraform.tfstate
+**/terraform.tfstate.backup
+**/terraform.tfstate.*.backup
+**/*.tfvars
+**/*.tfvars.json
+**/override.tf
+**/override.tf.json
+**/*_override.tf
+**/*_override.tf.json
+**/.terraformrc
+**/terraform.rc
+
+# Crash log files
+**/crash.log
+**/crash.*.log
+
+**/tfplan
+**/*.tfplan
+
+# Environment files
+.env*
+**/.env*
+apps/frontend/.env*
+apps/backend/.env*
+
+# Allow .env.example files to be tracked
+!.env.example
+!**/.env.example
+!**/.env.*.example
+!apps/frontend/.env.example
+!apps/backend/.env.example
+!apps/backend/.env.api.example
+!apps/backend/.env.batch.example
+
+.DS_Store
+Thumbs.db
+
+.vscode/
+.idea/
+*.swp
+*.swo
+
+
+# Lambda build
+deployment/dev/lambda/batch-listener.zip
+
+.DS_Store

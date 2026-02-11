@@ -1,0 +1,575 @@
+version: '3.8'
+
+services:
+  # Main batch service that can run any job
+  batch:
+    container_name: batch_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+
+  # Drawing upload job (no MySQL dependency)
+  drawing-upload:
+    container_name: drawing_upload_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    command: python batch/drawing/scriptA.py
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Drawing migration job (requires MySQL)
+  drawing-migrate:
+    container_name: drawing_migrate_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    command: python batch/job.py drawing migrate
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Floor upload job (no MySQL dependency)
+  floor-upload:
+    container_name: floor_upload_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    command: python batch/floor/scriptA.py
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Floor migration job (requires MySQL)
+  floor-migrate:
+    container_name: floor_migrate_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    command: python batch/job.py floor migrate
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Room upload job (no MySQL dependency)
+  room-upload:
+    container_name: room_upload_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    command: python batch/room/scriptA.py
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Room migration job (requires MySQL)
+  room-migrate:
+    container_name: room_migrate_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    command: python batch/job.py room migrate
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Figure upload job (no MySQL dependency)
+  figure-upload:
+    container_name: figure_upload_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    command: python batch/figure/scriptA.py
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Figure migration job (requires MySQL)
+  figure-migrate:
+    container_name: figure_migrate_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    command: python batch/job.py figure migrate
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Element upload job (no MySQL dependency)
+  element-upload:
+    container_name: element_upload_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    command: python batch/element/scriptA.py
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Element migration job (requires MySQL)
+  element-migrate:
+    container_name: element_migrate_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    command: python batch/job.py element migrate
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Drawing-Floor relation upload job (no MySQL dependency)
+  drawing-floor-upload:
+    container_name: drawing_floor_upload_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    command: python batch/drawing_floor/scriptA.py
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Drawing-Floor relation migration job (requires MySQL)
+  drawing-floor-migrate:
+    container_name: drawing_floor_migrate_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    command: python batch/job.py drawing-floor migrate
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Drawing-Room relation upload job (no MySQL dependency)
+  drawing-room-upload:
+    container_name: drawing_room_upload_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    command: python batch/drawing_room/scriptA.py
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Drawing-Room relation migration job (requires MySQL)
+  drawing-room-migrate:
+    container_name: drawing_room_migrate_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    command: python batch/job.py drawing-room migrate
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Drawing-Figure relation upload job (no MYSQL dependency)
+  drawing-figure-upload:
+    container_name: drawing_figure_upload_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    command: python batch/drawing_figure/scriptA.py
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    
+  # Drawing-Figure relation migration job (requires MySQL)
+  drawing-figure-migrate:
+    container_name: drawing_figure_migrate_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    command: python batch/job.py drawing-figure migrate
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+  
+  # Drawing-Element relation upload job (no MYSQL dependency)
+  drawing-element-upload:
+    container_name: drawing_element_upload_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    command: python batch/drawing_element/scriptA.py
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+      
+  # Drawing-Element relation migration job (requires MySQL)
+  drawing-element-migrate:
+    container_name: drawing_element_migrate_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    command: python batch/job.py drawing-element migrate
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Floor-Room relation upload job (no MySQL dependency)
+  floor-room-upload:
+    container_name: floor_room_upload_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    command: python batch/floor_room/scriptA.py
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Floor-Room relation migration job (requires MySQL)
+  floor-room-migrate:
+    container_name: floor_room_migrate_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    command: python batch/job.py floor-room migrate
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Element-Figure relation upload job (no MySQL dependency)
+  element-figure-upload:
+    container_name: element_figure_upload_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    command: python batch/element_figure/scriptA.py
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Element-Figure relation migration job (requires MySQL)
+  element-figure-migrate:
+    container_name: element_figure_migrate_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    command: python batch/job.py element-figure migrate
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Element-Room relation upload job (no MySQL dependency)
+  element-room-upload:
+    container_name: element_room_upload_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    command: python batch/element_room/scriptA.py
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Element-Room relation migration job (requires MySQL)
+  element-room-migrate:
+    container_name: element_room_migrate_job
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    command: python batch/job.py element-room migrate
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Batch 5: Database Import Job (db-importer)
+  # Takes batch4 JSON into DB - requires project_id and generation_id parameters
+  batch5:
+    container_name: db-importer
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    # Default command - in production this will be overridden with actual project_id and generation_id
+    # Usage: docker-compose run batch5 python batch/job.py batch5 <project_id> <generation_id>
+    command: ["python", "batch/job.py", "batch5", "help"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Alternative service name for batch5 (alias for convenience)
+  db-importer:
+    container_name: db_importer_alt
+    build:
+      context: ..
+      dockerfile: batch/Dockerfile.batch
+    volumes:
+      - ../batch:/app/batch
+      - ../app:/app/app
+    env_file:
+      - ../.env.batch.local
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend-network
+    # Default command - in production this will be overridden with actual project_id and generation_id
+    # Usage: docker-compose run db-importer python batch/job.py batch5 <project_id> <generation_id>
+    command: ["python", "batch/job.py", "batch5", "help"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+networks:
+  backend-network:
+    external: true  # Connect to the existing backend network 
