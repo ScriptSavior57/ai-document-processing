@@ -96,7 +96,7 @@ const RoomDetailCard: React.FC<{
         </div>
       </div>
       <div className="flex gap-6">
-        {/* 左側: Thumbnail */}
+        {/* Left: Thumbnail */}
         <div className="flex-shrink-0">
           <div className="w-[100px] h-auto border border-gray-200 rounded-lg overflow-hidden">
             {imageUrl ? (
@@ -114,7 +114,7 @@ const RoomDetailCard: React.FC<{
           </div>
         </div>
 
-        {/* 右側: 詳細情報 */}
+        {/* Right: Details */}
         <div className="flex-1">
           <div className="space-y-4">
             {detailItems.map((item) => (

@@ -507,11 +507,11 @@ def download_job_summary_excel(
 
         # Create separate sheets for each entity type
         entity_sheets = [
-            ("図面", "drawings"),
-            ("表", "table_figures"),
-            ("フロア", "floors"),
-            ("部屋", "rooms"),
-            ("設備", "equipments")
+            ("Drawings", "drawings"),
+            ("Tables", "table_figures"),
+            ("Floors", "floors"),
+            ("Rooms", "rooms"),
+            ("Equipments", "equipments")
         ]
 
         for sheet_name, entity_key in entity_sheets:
@@ -560,30 +560,30 @@ def download_job_summary_excel(
 
 
 def _create_summary_sheet(worksheet, summary_data, drawing_types=None):
-    """Create the Summary sheet with Japanese labels matching the screenshot format."""
+    """Create the Summary sheet with English labels matching the screenshot format."""
 
     # Define styles
     header_font = Font(bold=True, size=11)
     normal_font = Font(size=10)
 
     # Job information section
-    worksheet["A1"] = "抽出概要"
+    worksheet["A1"] = "Extraction Summary"
     worksheet["A1"].font = header_font
 
-    worksheet["A3"] = "プロジェクト名:"
+    worksheet["A3"] = "Project Name:"
     worksheet["A3"].font = header_font
     worksheet["B3"] = summary_data.job_name
     worksheet["B3"].font = normal_font
 
-    worksheet["A5"] = "抽出日"
+    worksheet["A5"] = "Extraction Date"
     worksheet["A5"].font = header_font
     if summary_data.extraction_date:
         worksheet["B5"] = summary_data.extraction_date.strftime("%Y/%m/%d")
     else:
-        worksheet["B5"] = "未実行"
+        worksheet["B5"] = "Not Executed"
     worksheet["B5"].font = normal_font
 
-    worksheet["A7"] = "抽出元ファイル:"
+    worksheet["A7"] = "Source Files:"
     worksheet["A7"].font = header_font
 
     # Add source files
@@ -595,7 +595,7 @@ def _create_summary_sheet(worksheet, summary_data, drawing_types=None):
 
     # Building names section - ensure proper spacing
     current_row += 1  # Add space after source files
-    worksheet[f"A{current_row}"] = "建物名:"
+    worksheet[f"A{current_row}"] = "Building Names:"
     worksheet[f"A{current_row}"].font = header_font
 
     current_row += 1
@@ -605,18 +605,18 @@ def _create_summary_sheet(worksheet, summary_data, drawing_types=None):
             worksheet[f"B{current_row}"].font = normal_font
             current_row += 1
     else:
-        worksheet[f"B{current_row}"] = "建物情報がありません"
+        worksheet[f"B{current_row}"] = "No building information"
         worksheet[f"B{current_row}"].font = normal_font
         current_row += 1
 
     # Entity count table
     table_start_row = current_row + 2
-    worksheet[f"A{table_start_row}"] = "抽出件数"
+    worksheet[f"A{table_start_row}"] = "Extraction Count"
     worksheet[f"A{table_start_row}"].font = header_font
 
     # Table headers
     headers_row = table_start_row + 1
-    headers = ["", "意匠図", "構造図", "電気設備図", "機械設備図", "その他", "合計"]
+    headers = ["", "Design", "Structure", "Electrical Equipment", "Mechanical Equipment", "Other", "Total"]
     for col, header in enumerate(headers, 1):
         cell = worksheet.cell(row=headers_row, column=col)
         cell.value = header
@@ -631,7 +631,7 @@ def _create_summary_sheet(worksheet, summary_data, drawing_types=None):
         )
 
     # Table data
-    entity_labels = ["図面", "表", "フロア", "部屋", "設備"]
+    entity_labels = ["Drawings", "Tables", "Floors", "Rooms", "Equipments"]
     entity_keys = ["drawings", "table_figures", "floors", "rooms", "equipments"]
 
     for row_idx, (label, key) in enumerate(zip(entity_labels, entity_keys), 1):
@@ -666,7 +666,7 @@ def _create_summary_sheet(worksheet, summary_data, drawing_types=None):
 
 
 def _create_entity_sheet(worksheet, entity_list, sheet_name):
-    """Create a sheet for a specific entity type with Japanese headers and UI-visible fields only."""
+    """Create a sheet for a specific entity type with English headers and UI-visible fields only."""
 
     # Debug logging
     logger.info(f"Creating {sheet_name} sheet with {len(entity_list)} entities")
@@ -678,28 +678,28 @@ def _create_entity_sheet(worksheet, entity_list, sheet_name):
     normal_font = Font(size=10)
 
     # Define columns based on entity type (matching UI fields exactly) with updated headers
-    if sheet_name == "図面":  # Drawings
-        headers = ["ID", "図面名", "抽出元ファイル名", "ページ", "抽出済み図面種類", "図面種別"]
+    if sheet_name == "Drawings":
+        headers = ["ID", "Drawing Name", "Source File Name", "Page", "Extracted Drawing Type", "Drawing Type"]
         field_keys = ["id", "name", "file", "page", "extracted_type", "uploaded_drawing_type"]
-    elif sheet_name == "表":  # Figures
-        headers = ["ID", "表名", "抽出済み表種類", "図面種別"]
+    elif sheet_name == "Tables":
+        headers = ["ID", "Table Name", "Extracted Table Type", "Drawing Type"]
         field_keys = ["id", "name", "extracted_type", "uploaded_drawing_type"]
-    elif sheet_name == "フロア":  # Floors
-        headers = ["ID", "フロア名", "図面種別"]
+    elif sheet_name == "Floors":
+        headers = ["ID", "Floor Name", "Drawing Type"]
         field_keys = ["id", "name", "uploaded_drawing_type"]
-    elif sheet_name == "部屋":  # Rooms
-        headers = ["ID", "部屋名", "図面種別"]
+    elif sheet_name == "Rooms":
+        headers = ["ID", "Room Name", "Drawing Type"]
         field_keys = ["id", "name", "uploaded_drawing_type"]
-    elif sheet_name == "設備":  # Equipments
-        headers = ["ID", "設備名", "設備コード", "抽出済み表種類", "図面種別"]
+    elif sheet_name == "Equipments":
+        headers = ["ID", "Equipment Name", "Equipment Code", "Extracted Table Type", "Drawing Type"]
         field_keys = ["id", "name", "code", "extracted_type", "uploaded_drawing_type"]
     else:
         # Fallback for unknown sheet types
-        headers = ["ID", "名前"]
+        headers = ["ID", "Name"]
         field_keys = ["id", "name"]
 
     # Sort entity_list for drawings: first by file name (ascending), then by page (ascending)
-    if sheet_name == "図面":
+    if sheet_name == "Drawings":
         def sort_key(entity):
             # Get file name and page for sorting
             file_name = entity.get('file', '') or ''
@@ -735,18 +735,18 @@ def _create_entity_sheet(worksheet, entity_list, sheet_name):
         for col, field_key in enumerate(field_keys, 1):
             # Get field value with appropriate processing
             if field_key == "uploaded_drawing_type":
-                # Convert uploaded_drawing_type to Japanese
+                # Convert uploaded_drawing_type to English display format
                 drawing_type = entity.get('uploaded_drawing_type', '')
                 if drawing_type == 'design':
-                    value = '意匠図'
+                    value = 'Design'
                 elif drawing_type == 'structure':
-                    value = '構造図'
+                    value = 'Structure'
                 elif drawing_type == 'electrical':
-                    value = '電気設備図'
+                    value = 'Electrical Equipment'
                 elif drawing_type == 'mechanical':
-                    value = '機械設備図'
+                    value = 'Mechanical Equipment'
                 elif drawing_type == 'other':
-                    value = 'その他'
+                    value = 'Other'
                 else:
                     value = drawing_type or '—'
             elif field_key == "file":
@@ -783,16 +783,16 @@ def _create_entity_sheet(worksheet, entity_list, sheet_name):
 
     # Set column widths based on content (UI-visible fields only) with updated headers
     column_widths = {
-        # ID, 図面名, 抽出元ファイル名, ページ, 抽出済み図面種類, 図面種別
-        "図面": [40, 25, 25, 10, 20, 15],
-        # ID, 表名, 抽出済み表種類, 図面種別
-        "表": [40, 30, 20, 15],
-        # ID, フロア名, 図面種別
-        "フロア": [40, 30, 15],
-        # ID, 部屋名, 図面種別
-        "部屋": [40, 30, 15],
-        # ID, 設備名, 設備コード, 抽出済み表種類, 図面種別
-        "設備": [40, 25, 20, 20, 15]
+        # ID, Drawing Name, Source File Name, Page, Extracted Drawing Type, Drawing Type
+        "Drawings": [40, 25, 25, 10, 20, 15],
+        # ID, Table Name, Extracted Table Type, Drawing Type
+        "Tables": [40, 30, 20, 15],
+        # ID, Floor Name, Drawing Type
+        "Floors": [40, 30, 15],
+        # ID, Room Name, Drawing Type
+        "Rooms": [40, 30, 15],
+        # ID, Equipment Name, Equipment Code, Extracted Table Type, Drawing Type
+        "Equipments": [40, 25, 20, 20, 15]
     }
 
     widths = column_widths.get(sheet_name, [40, 30])

@@ -142,7 +142,7 @@ def upload_drawings_to_s3():
                         "file": "test.pdf",
                         "uploaded_file_id": "test-file-id",
                         "page": 1,
-                        "extracted_type": "建築",
+                        "extracted_type": "Architecture",
                         "uploaded_drawing_type": "design"
                     }, f)
                 drawings_dir = test_dir

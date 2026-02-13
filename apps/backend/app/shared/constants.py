@@ -20,36 +20,27 @@ class FigureTypeEn(str, Enum):
     OTHER = "other"
 
 
-# Translation mappings from Japanese to English
-DRAWING_TYPE_JA_TO_EN = {
-    "意匠図": DrawingTypeEn.DESIGN,
-    "構造図": DrawingTypeEn.STRUCTURE,
-    "電気設備図": DrawingTypeEn.ELECTRICAL,
-    "機械設備図": DrawingTypeEn.MECHANICAL,
-    "その他": DrawingTypeEn.OTHER,
+# Translation mappings for backward compatibility (legacy support)
+# These mappings handle old data that might have used different formats
+DRAWING_TYPE_LEGACY_MAPPINGS = {
+    "Design Drawing": DrawingTypeEn.DESIGN,
+    "Structural Drawing": DrawingTypeEn.STRUCTURE,
+    "Electrical Equipment Drawing": DrawingTypeEn.ELECTRICAL,
+    "Mechanical Equipment Drawing": DrawingTypeEn.MECHANICAL,
+    "Other": DrawingTypeEn.OTHER,
     # Legacy mappings for backward compatibility
-    "建築": DrawingTypeEn.DESIGN,
-    "電気": DrawingTypeEn.ELECTRICAL,
-    "機械": DrawingTypeEn.MECHANICAL,
-    "設備": DrawingTypeEn.MECHANICAL,
-    "構造": DrawingTypeEn.STRUCTURE,
+    "Architecture": DrawingTypeEn.DESIGN,
+    "Electrical": DrawingTypeEn.ELECTRICAL,
+    "Mechanical": DrawingTypeEn.MECHANICAL,
+    "Equipment": DrawingTypeEn.MECHANICAL,
+    "Structure": DrawingTypeEn.STRUCTURE,
 }
 
-FIGURE_TYPE_JA_TO_EN = {
-    "凡例": FigureTypeEn.LEGEND,
-    "設備リスト": FigureTypeEn.EQUIPMENT_LIST,
-    "仕様": FigureTypeEn.SPECIFICATION,
-    "スケジュール": FigureTypeEn.SCHEDULE,
-    "詳細": FigureTypeEn.DETAIL,
-    "その他": FigureTypeEn.OTHER,
+FIGURE_TYPE_LEGACY_MAPPINGS = {
+    "Legend": FigureTypeEn.LEGEND,
+    "Equipment List": FigureTypeEn.EQUIPMENT_LIST,
+    "Specification": FigureTypeEn.SPECIFICATION,
+    "Schedule": FigureTypeEn.SCHEDULE,
+    "Detail": FigureTypeEn.DETAIL,
+    "Other": FigureTypeEn.OTHER,
 }
-
-# Translation mappings from English to Japanese (for display)
-DRAWING_TYPE_EN_TO_JA = {
-    DrawingTypeEn.DESIGN: "意匠図",
-    DrawingTypeEn.STRUCTURE: "構造図",
-    DrawingTypeEn.ELECTRICAL: "電気設備図",
-    DrawingTypeEn.MECHANICAL: "機械設備図",
-    DrawingTypeEn.OTHER: "その他",
-}
-FIGURE_TYPE_EN_TO_JA = {v: k for k, v in FIGURE_TYPE_JA_TO_EN.items()}

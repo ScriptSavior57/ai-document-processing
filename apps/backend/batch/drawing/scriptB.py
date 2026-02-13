@@ -42,10 +42,10 @@ DBSession = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 def map_japanese_drawing_type_to_english(japanese_type: str) -> str:
     """
-    Convert Japanese drawing type to English database value
+    Convert drawing type to English database value
 
     Args:
-        japanese_type: Type from JSON (e.g., '建築')
+        japanese_type: Type from JSON (e.g., 'Architecture')
 
     Returns:
         English database value (e.g., 'architecture')
@@ -171,7 +171,7 @@ def migrate_drawings_to_db(project_id: str, drawings: List[Dict[str, Any]]) -> N
                 file_name = drawing_data.get('file')  # e.g., "F002.pdf"
                 uploaded_file_id = drawing_data.get('uploaded_file_id')  # UUID of uploaded file
                 page_number = drawing_data.get('page')  # e.g., 1
-                extracted_type = drawing_data.get('extracted_type')  # e.g., "建築"
+                extracted_type = drawing_data.get('extracted_type')  # e.g., "Architecture"
 
                 # Handle uploaded_drawing_type - if present use it, otherwise convert from extracted_type
                 uploaded_drawing_type = drawing_data.get('uploaded_diagram_type')

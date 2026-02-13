@@ -45,12 +45,12 @@ class DomainJobServiceImpl(DomainJobServiceInterface):
 
         Args:
             job_repository: Required job repository implementation
-            building_repository: Optional building repository; if None,同じ Session から自動生成
+            building_repository: Optional building repository; if None, automatically generated from same Session
         """
         if job_repository is None:
             raise ValueError("job_repository is required")
 
-        # 既存 session を取得 (BaseMySqlRepository なら session 属性, それ以外は _db)
+        # Get existing session (session attribute if BaseMySqlRepository, otherwise _db)
         session = getattr(job_repository, "session", getattr(job_repository, "_db", None))
 
         if building_repository is None:
@@ -682,13 +682,13 @@ class DomainJobServiceImpl(DomainJobServiceInterface):
 
                         if drawing_type_str in ['design', 'structure', 'electrical', 'mechanical']:
                             counts[drawing_type_str] = counts.get(drawing_type_str, 0) + count
-                        elif drawing_type_str in ['意匠', '設計']:
+                        elif drawing_type_str in ['Design', 'Design Drawing']:
                             counts['design'] = counts.get('design', 0) + count
-                        elif drawing_type_str in ['構造']:
+                        elif drawing_type_str in ['Structure', 'Structural']:
                             counts['structure'] = counts.get('structure', 0) + count
-                        elif drawing_type_str in ['電気', '電気設備']:
+                        elif drawing_type_str in ['Electrical', 'Electrical Equipment']:
                             counts['electrical'] = counts.get('electrical', 0) + count
-                        elif drawing_type_str in ['機械', '機械設備']:
+                        elif drawing_type_str in ['Mechanical', 'Mechanical Equipment']:
                             counts['mechanical'] = counts.get('mechanical', 0) + count
                         else:
                             counts['other'] = counts.get('other', 0) + count

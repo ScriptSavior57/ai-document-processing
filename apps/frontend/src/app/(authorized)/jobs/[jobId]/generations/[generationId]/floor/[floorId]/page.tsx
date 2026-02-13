@@ -44,7 +44,7 @@ const FloorDetailCard: React.FC<{
     return [
       { label: tCommon("id"), value: id },
       { label: tCommon("floorName"), value: name },
-      // TODO: 登録日時は削除 - 将来的に必要な場合は以下のコメントアウトを解除
+      // TODO: Registration date removed - uncomment below if needed in the future
       // {
       //   label: t("registrationDate", { ns: "floors" }),
       //   value: registrationDate,

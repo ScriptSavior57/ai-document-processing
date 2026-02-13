@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 @dataclass
 class PDFFile:
-    """PDFファイル値オブジェクト"""
+    """PDF file value object"""
 
     filename: str
     content: bytes

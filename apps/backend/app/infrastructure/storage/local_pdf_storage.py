@@ -5,26 +5,26 @@ from app.domain.interfaces.pdf.pdf_storage import IPDFStorage
 
 
 class LocalPDFStorage(IPDFStorage):
-    """ローカルファイルシステムからPDFを取得するストレージ"""
+    """Storage for retrieving PDFs from local file system"""
 
     def __init__(self, base_path: str = ""):
         """
-        初期化
+        Initialize
 
         Args:
-            base_path (str): PDFファイルの基準パス
+            base_path (str): Base path for PDF files
         """
         self.base_path = base_path
 
     def get_pdf_bytes(self, file_path: str) -> bytes:
         """
-        PDFファイルをバイト列として取得
+        Get PDF file as bytes
 
         Args:
-            file_path (str): PDFファイルのパス
+            file_path (str): Path to PDF file
 
         Returns:
-            bytes: PDFファイルのバイト列
+            bytes: PDF file bytes
         """
         full_path = os.path.join(self.base_path, file_path)
         with open(full_path, "rb") as f:
@@ -32,25 +32,25 @@ class LocalPDFStorage(IPDFStorage):
 
     def get_pdf_stream(self, file_path: str) -> BytesIO:
         """
-        PDFファイルをストリームとして取得
+        Get PDF file as stream
 
         Args:
-            file_path (str): PDFファイルのパス
+            file_path (str): Path to PDF file
 
         Returns:
-            BytesIO: PDFファイルのストリーム
+            BytesIO: PDF file stream
         """
         return BytesIO(self.get_pdf_bytes(file_path))
 
     def list_blobs(self, prefix: str = "") -> list[str]:
         """
-        指定されたプレフィックスに一致するPDFファイルの一覧を取得
+        Get list of PDF files matching the specified prefix
 
         Args:
-            prefix (str): 検索プレフィックス
+            prefix (str): Search prefix
 
         Returns:
-            list[str]: PDFファイルパスのリスト
+            list[str]: List of PDF file paths
         """
         base_dir = os.path.join(self.base_path, prefix)
         result = []

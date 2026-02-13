@@ -37,7 +37,7 @@ export const CustomPagination = ({
     const currentLanguage = i18n.language;
 
     if (currentLanguage === "ja") {
-      // Japanese format: "1-10 件表示 / 100 件中"
+      // Japanese format: "1-10 items shown / 100 total"
       return (
         <>
           {startItem}-{endItem}

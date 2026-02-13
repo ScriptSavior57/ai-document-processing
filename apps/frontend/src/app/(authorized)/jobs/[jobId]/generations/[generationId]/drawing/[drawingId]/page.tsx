@@ -204,7 +204,7 @@ function DrawingDetailPageContent() {
       returnVal === "—" ||
       returnVal.toLowerCase().includes("dummy") ||
       returnVal.includes("Unknown") ||
-      returnVal.includes("不明")
+      returnVal.includes("Unknown")
     ) {
       return { text: returnVal, isDummy: true };
     }

@@ -63,7 +63,7 @@ export default function TableFigureListTable({
       returnVal === "—" ||
       returnVal.toLowerCase().includes("dummy") ||
       returnVal.includes("Unknown") ||
-      returnVal.includes("不明")
+      returnVal.includes("Unknown")
     ) {
       return { text: returnVal, isDummy: true };
     }
@@ -72,16 +72,16 @@ export default function TableFigureListTable({
   };
 
   const types = [
-    { id: "", name: t("allTypes") || "すべてのタイプ" },
-    { id: "Layout", name: t("types.layout") || "レイアウト" },
-    { id: "Elevation", name: t("types.elevation") || "立面図" },
-    { id: "Section", name: t("types.section") || "断面図" },
-    { id: "Detail", name: t("types.detail") || "詳細図" },
-    { id: "Plan", name: t("types.plan") || "平面図" },
+    { id: "", name: t("allTypes") || "All Types" },
+    { id: "Layout", name: t("types.layout") || "Layout" },
+    { id: "Elevation", name: t("types.elevation") || "Elevation" },
+    { id: "Section", name: t("types.section") || "Section" },
+    { id: "Detail", name: t("types.detail") || "Detail" },
+    { id: "Plan", name: t("types.plan") || "Plan" },
   ];
 
   const areas = [
-    { id: "", name: t("allAreas") || "すべてのエリア" },
+    { id: "", name: t("allAreas") || "All Areas" },
     { id: "1", name: "< 150 m²" },
     { id: "2", name: "150-200 m²" },
     { id: "3", name: "200-250 m²" },

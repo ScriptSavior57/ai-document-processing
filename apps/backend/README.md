@@ -1,49 +1,49 @@
 # Backend Architecture
 
-## アーキテクチャ概要
+## Architecture Overview
 
-このプロジェクトはクリーンアーキテクチャに基づいて設計されています。主に以下の3つの層で構成されています：
+This project is designed based on Clean Architecture. It consists of the following three main layers:
 
-1. ドメイン層 (Domain Layer)
-   - ビジネスロジックの中心
-   - 他の層から依存される側（上位概念）
-   - 外部依存を持たないPure Pythonで実装
+1. Domain Layer
+   - Core of business logic
+   - Depended upon by other layers (higher-level concept)
+   - Implemented in Pure Python with no external dependencies
 
-2. アプリケーション層 (Application Layer)
-   - ユースケースの実装
-   - ドメインオブジェクトの操作
-   - DTOとドメインオブジェクトの変換
+2. Application Layer
+   - Implementation of use cases
+   - Operations on domain objects
+   - Conversion between DTOs and domain objects
 
-3. インフラストラクチャ層 (Infrastructure Layer)
-   - 外部システムとの連携
-   - データベースアクセス
-   - ストレージ操作
+3. Infrastructure Layer
+   - Integration with external systems
+   - Database access
+   - Storage operations
 
-## 依存性の方向
+## Dependency Direction
 
-依存性逆転の原則（DIP）に従い、以下のような依存関係を持ちます：
+Following the Dependency Inversion Principle (DIP), the dependency relationships are as follows:
 
 ```
 Infrastructure Layer → Domain Layer ← Application Layer
 ```
 
-例：
-- ドメイン層では「こういう機能が欲しい」というインターフェースを定義
-- インフラ層でそのインターフェースを具体的に実装
-- これによりドメイン層（ビジネスロジック）はインフラ層の具体的な実装に依存しない
+Example:
+- Domain layer defines interfaces for "what functionality is needed"
+- Infrastructure layer implements those interfaces concretely
+- This ensures the domain layer (business logic) does not depend on concrete implementations in the infrastructure layer
 
-## ディレクトリ構造
+## Directory Structure
 
 ```
 app/
-├── domain/                    # ドメイン層
-│   ├── models/               # ドメインモデル（Pure Python）
-│   │   ├── weather.py       # 天気情報モデル
-│   │   ├── document/        # ドキュメント関連モデル
+├── domain/                    # Domain Layer
+│   ├── models/               # Domain models (Pure Python)
+│   │   ├── weather.py       # Weather information model
+│   │   ├── document/        # Document-related models
 │   │   │   └── document.py
-│   │   └── file/           # ファイル関連モデル
+│   │   └── file/           # File-related models
 │   │       └── file_item.py
-│   └── interfaces/          # インターフェース定義
+│   └── interfaces/          # Interface definitions
 │       ├── weather_repository_interface.py
 │       ├── document/
 │       │   └── document_repository_interface.py
@@ -51,67 +51,67 @@ app/
 │           ├── file_repository_interface.py
 │           └── file_storage_interface.py
 │
-├── application/              # アプリケーション層
-│   ├── services/            # アプリケーションサービス
+├── application/              # Application Layer
+│   ├── services/            # Application services
 │   │   ├── weather_application_service.py
 │   │   └── document/
 │   │       └── document_application_service.py
-│   ├── dtos/               # DTOオブジェクト
+│   ├── dtos/               # DTO objects
 │   │   ├── weather/
 │   │   │   └── weather_dto.py
 │   │   └── file/
 │   │       ├── file_upload_dto.py
 │   │       └── file_download_dto.py
-│   └── mappers/            # DTOとドメインモデルの変換
+│   └── mappers/            # Conversion between DTOs and domain models
 │       ├── weather_mapper.py
 │       └── file_mapper.py
 │
-└── infrastructure/          # インフラストラクチャ層
-    ├── repositories/       # リポジトリ実装
+└── infrastructure/          # Infrastructure Layer
+    ├── repositories/       # Repository implementations
     │   ├── weather_repository_impl.py
     │   └── file_repository_impl.py
-    ├── storage/           # ストレージ実装
+    ├── storage/           # Storage implementations
     │   └── file_storage_impl.py
-    └── external/          # 外部API連携
+    └── external/          # External API integration
         └── weather_api_client.py
 ```
 
-## 命名規則とファイル配置
+## Naming Conventions and File Placement
 
-1. インターフェース
-   - クラス名: `I{インターフェース名}` (例: `IWeatherRepository`)
-   - ファイル名: `{インターフェース名}_interface.py` (例: `weather_repository_interface.py`)
-   - 配置: `domain/interfaces/`ディレクトリ
-   - 説明: ドメイン層で必要な機能を抽象化したインターフェース
+1. Interfaces
+   - Class name: `I{InterfaceName}` (e.g., `IWeatherRepository`)
+   - File name: `{interface_name}_interface.py` (e.g., `weather_repository_interface.py`)
+   - Location: `domain/interfaces/` directory
+   - Description: Interfaces that abstract functionality needed in the domain layer
 
-2. ドメインサービス
-   - クラス名: `{クラス名}DomainService` (例: `WeatherDomainService`)
-   - ファイル名: `{クラス名}_domain_service.py` (例: `weather_domain_service.py`)
-   - 配置: `domain/interfaces/`ディレクトリ
-   - 説明: ドメインのビジネスロジックを含むサービス
+2. Domain Services
+   - Class name: `{ClassName}DomainService` (e.g., `WeatherDomainService`)
+   - File name: `{class_name}_domain_service.py` (e.g., `weather_domain_service.py`)
+   - Location: `domain/interfaces/` directory
+   - Description: Services containing domain business logic
 
-3. アプリケーションサービス
-   - クラス名: `{クラス名}ApplicationService` (例: `WeatherApplicationService`)
-   - ファイル名: `{クラス名}_application_service.py` (例: `weather_application_service.py`)
-   - 配置: `application/services/`ディレクトリ
-   - 説明: ユースケースを実装するサービス
+3. Application Services
+   - Class name: `{ClassName}ApplicationService` (e.g., `WeatherApplicationService`)
+   - File name: `{class_name}_application_service.py` (e.g., `weather_application_service.py`)
+   - Location: `application/services/` directory
+   - Description: Services implementing use cases
 
-4. 実装クラス
-   - クラス名: `{クラス名}Impl` (例: `WeatherRepositoryImpl`)
-   - ファイル名: `{クラス名}_impl.py` (例: `weather_repository_impl.py`)
-   - 配置: `infrastructure/repositories/`または`infrastructure/storage/`
-   - 説明: インターフェースの具体的な実装
+4. Implementation Classes
+   - Class name: `{ClassName}Impl` (e.g., `WeatherRepositoryImpl`)
+   - File name: `{class_name}_impl.py` (e.g., `weather_repository_impl.py`)
+   - Location: `infrastructure/repositories/` or `infrastructure/storage/`
+   - Description: Concrete implementations of interfaces
 
-5. DTOとマッパー
-   - DTOクラス名: `{モデル名}DTO` (例: `WeatherDTO`)
-   - DTOファイル名: `{モデル名}_dto.py` (例: `weather_dto.py`)
-   - マッパークラス名: `{モデル名}Mapper` (例: `WeatherMapper`)
-   - マッパーファイル名: `{モデル名}_mapper.py` (例: `weather_mapper.py`)
-   - 配置: `application/dtos/`と`application/mappers/`
+5. DTOs and Mappers
+   - DTO class name: `{ModelName}DTO` (e.g., `WeatherDTO`)
+   - DTO file name: `{model_name}_dto.py` (e.g., `weather_dto.py`)
+   - Mapper class name: `{ModelName}Mapper` (e.g., `WeatherMapper`)
+   - Mapper file name: `{model_name}_mapper.py` (e.g., `weather_mapper.py`)
+   - Location: `application/dtos/` and `application/mappers/`
 
-## 処理フローの例
+## Processing Flow Examples
 
-### 1. ファイルアップロードの場合
+### 1. File Upload Case
 
 ```mermaid
 sequenceDrawing
@@ -133,7 +133,7 @@ sequenceDrawing
     R-->>C: Response
 ```
 
-### 2. 天気情報取得の場合
+### 2. Weather Information Retrieval Case
 
 ```mermaid
 sequenceDrawing
@@ -147,9 +147,9 @@ sequenceDrawing
     C->>R: GET /weather
     R->>A: get_weather(location)
     A->>Repo: find(location)
-    alt キャッシュあり
+    alt Cache exists
         Repo-->>A: WeatherData
-    else キャッシュなし
+    else No cache
         A->>API: fetch_weather(location)
         API-->>A: WeatherData
         A->>Repo: save(weather)
@@ -158,9 +158,9 @@ sequenceDrawing
     R-->>C: Response
 ```
 
-## ドメインモデルの実装
+## Domain Model Implementation
 
-ドメインモデルはPure Pythonで実装し、外部依存を持たないようにします：
+Domain models are implemented in Pure Python with no external dependencies:
 
 ```python
 class Weather:
@@ -180,7 +180,7 @@ class Weather:
         self.timestamp = timestamp or datetime.now()
 ```
 
-外部とのやり取りが必要な場合は、インターフェースを定義してインフラ層で実装します：
+When interaction with external systems is needed, define interfaces and implement them in the infrastructure layer:
 
 ```python
 from abc import ABC, abstractmethod
@@ -188,7 +188,7 @@ from typing import Optional
 from datetime import datetime
 
 
-# インターフェース定義（domain/interfaces/weather_repository_interface.py）
+# Interface definition (domain/interfaces/weather_repository_interface.py)
 class IWeatherRepository(ABC):
     """Interface for weather data repository"""
     @abstractmethod
@@ -202,7 +202,7 @@ class IWeatherRepository(ABC):
         pass
 
 
-# インターフェース実装（infrastructure/repositories/weather_repository_impl.py）
+# Interface implementation (infrastructure/repositories/weather_repository_impl.py)
 class WeatherRepositoryImpl(IWeatherRepository):
     """Implementation of weather repository using YAML storage"""
     async def get_weather(self, location: str) -> Optional[Weather]:
@@ -230,7 +230,7 @@ class WeatherRepositoryImpl(IWeatherRepository):
         await self._save_yaml(weather.location, data)
 
 
-# DTOの定義（application/dtos/weather/weather_dto.py）
+# DTO definition (application/dtos/weather/weather_dto.py)
 class WeatherDTO(BaseModel):
     """Weather data transfer object"""
     location: str
@@ -240,7 +240,7 @@ class WeatherDTO(BaseModel):
     timestamp: datetime = Field(default_factory=datetime.now)
 
 
-# マッパーの定義（application/mappers/weather_mapper.py）
+# Mapper definition (application/mappers/weather_mapper.py)
 class WeatherMapper:
     """Mapper between Weather domain model and DTO"""
     @staticmethod
@@ -264,7 +264,7 @@ class WeatherMapper:
         )
 
 
-# アプリケーションサービス（application/services/weather_application_service.py）
+# Application service (application/services/weather_application_service.py)
 class WeatherApplicationService:
     """Weather application service"""
     def __init__(
@@ -295,18 +295,18 @@ class WeatherApplicationService:
 
 ## lint, format, typecheck
 
-### セットアップ
+### Setup
 
-- VScode拡張機能のインストール
-   - "Ruff - Python Linter & Formatter"をインストールしてください。
-- Ruffをデフォルトのリンターとして設定
-   - コマンドパレットを開く(Ctrl+Shift+P)
-   - "Python: Select Linter"を検索
-   - Ruffを選択
+- Install VSCode extension
+   - Please install "Ruff - Python Linter & Formatter".
+- Set Ruff as default linter
+   - Open command palette (Ctrl+Shift+P)
+   - Search for "Python: Select Linter"
+   - Select Ruff
 
-### 保存時の自動修正(.vscode/settings.jsonで設定済み)
-- 自動フォーマット
-- lint警告
+### Auto-fix on save (configured in .vscode/settings.json)
+- Auto format
+- Lint warnings
 ```
   "[python]": {
     "editor.formatOnSave": true,
@@ -319,23 +319,23 @@ class WeatherApplicationService:
   "ruff.lint.run": "onType"
 ```
 
-### 技術選定
+### Technology Selection
 
-- Ruff: linterとformatter。速い。black/isortから置き換え。
-- mypy: typecheck。
+- Ruff: linter and formatter. Fast. Replaces black/isort.
+- mypy: typecheck.
 
-### 使用ガイド
+### Usage Guide
 
 - format
-   - editorの自動フォーマットを利用
-   - 一括修正：make be-format
+   - Use editor's auto-format
+   - Batch fix: make be-format
 - lint
-  - たまにmake be-lintでlintチェック
-  - 一括修正：make be-lint-fix
-- typeチェックはmake be-checkで可能だが、まだ利用しない
+  - Occasionally check lint with make be-lint
+  - Batch fix: make be-lint-fix
+- Type checking is available with make be-check, but not used yet
 
 ### CI
 
-- format, lintチェック
-- typeチェック (停止中)
+- format, lint checks
+- type check (stopped)
 - Unit Test

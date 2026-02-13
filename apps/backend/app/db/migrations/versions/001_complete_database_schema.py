@@ -212,7 +212,7 @@ def upgrade() -> None:
         sa.Column("file", sa.String(255), nullable=True),  # File name (e.g., "F002.pdf")
         sa.Column("uploaded_file_id", mysql.CHAR(36), sa.ForeignKey("files.id"), nullable=True),  # Foreign key to files table
         sa.Column("page", sa.Integer, nullable=True),  # Page number in the PDF file
-        sa.Column("extracted_type", sa.String(100), nullable=True),  # Type extracted from processing (e.g., "建築")
+        sa.Column("extracted_type", sa.String(100), nullable=True),  # Type extracted from processing (e.g., "Architecture")
         sa.Column("uploaded_drawing_type", sa.String(50), nullable=True),  # Enum stored as String
         sa.Column("job_id", mysql.CHAR(36), sa.ForeignKey("jobs.id"), nullable=True),
         sa.Column("created_at", sa.DateTime, nullable=False),

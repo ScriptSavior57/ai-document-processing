@@ -37,10 +37,10 @@ DBSession = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 def map_japanese_figure_type_to_english(japanese_type: str) -> str:
     """
-    Convert Japanese figure type to English database value
+    Convert figure type to English database value
 
     Args:
-        japanese_type: Type from JSON (e.g., '凡例')
+        japanese_type: Type from JSON (e.g., 'Legend')
 
     Returns:
         English database value (e.g., 'legend')

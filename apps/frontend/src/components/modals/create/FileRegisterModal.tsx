@@ -192,7 +192,7 @@ export default function FileRegisterModal({
       return;
     }
 
-    // フルスクリーンローディングを表示
+    // Show fullscreen loading
     setIsUploading(true);
     setIsLoading(true);
     onUploadStart?.();
@@ -205,7 +205,7 @@ export default function FileRegisterModal({
         jobId,
       );
 
-      // 成功メッセージ
+      // Success message
       addToast({
         timeout: 2000,
         title: tCommon("success"),
@@ -221,7 +221,7 @@ export default function FileRegisterModal({
         onClose();
       }, 100);
     } catch (error: any) {
-      // 失敗メッセージ
+      // Error message
       addToast({
         timeout: 4000,
         title: t("uploadFailed"),
@@ -229,7 +229,7 @@ export default function FileRegisterModal({
         color: "danger",
       });
     } finally {
-      // ローディング画面を非表示
+      // Hide loading screen
       setIsUploading(false);
       setIsLoading(false);
       onUploadFinish?.();
@@ -370,7 +370,7 @@ export default function FileRegisterModal({
         </ModalContent>
       </Modal>
 
-      {/* フルスクリーンローディング */}
+      {/* Fullscreen Loading */}
       <LoadingScreen
         description={t("loading.uploadDescription")}
         isOpen={isUploading}

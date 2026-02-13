@@ -27,20 +27,20 @@ export type TableFigureTableItemType = {
   tableFigureData: TableFigureResponseType;
 };
 
-// New Extracted Table Types with Japanese labels
+// New Extracted Table Types with English labels
 export enum ExtractedTableType {
-  DIAGRAM_LIST = "図面リスト",
-  FINISH_SCHEDULE = "仕上表",
-  DOOR_WINDOW_SCHEDULE = "建具表",
-  MATERIAL_TABLE = "材料表",
-  EQUIPMENT_LIST = "機器表",
-  WIRING_TABLE = "配線表",
-  PIPING_TABLE = "配管表",
-  MECHANICAL_EQUIPMENT = "設備機器リスト",
-  EQUIPMENT_LAYOUT = "設備機器配置表",
-  LEGEND_TABLE = "略号一覧表",
-  SCHEDULE_TABLE = "スケジュール表",
-  OTHER = "その他",
+  DIAGRAM_LIST = "Drawing List",
+  FINISH_SCHEDULE = "Finish Schedule",
+  DOOR_WINDOW_SCHEDULE = "Door/Window Schedule",
+  MATERIAL_TABLE = "Material Table",
+  EQUIPMENT_LIST = "Equipment List",
+  WIRING_TABLE = "Wiring Table",
+  PIPING_TABLE = "Piping Table",
+  MECHANICAL_EQUIPMENT = "Mechanical Equipment List",
+  EQUIPMENT_LAYOUT = "Equipment Layout Table",
+  LEGEND_TABLE = "Legend Table",
+  SCHEDULE_TABLE = "Schedule Table",
+  OTHER = "Other",
 }
 
 // Helper function to get language-appropriate label for extracted table type
@@ -50,14 +50,14 @@ export const getExtractedTableTypeLabel = (
 ): string => {
   if (!type) return "—";
 
-  // Handle backend format that might contain both languages: "仕上表 | finish_schedule"
+  // Handle backend format that might contain both languages: "Finish Schedule | finish_schedule"
   const parts = type.split(" | ");
   const japaneseLabel = parts[0]?.trim();
   const englishLabel = parts[1]?.trim();
 
-  // If we have both parts, try to get translation first, then fallback to Japanese
+  // If we have both parts, try to get translation first, then fallback to English
   if (parts.length === 2 && japaneseLabel && englishLabel) {
-    // Try to find translation for the Japanese label
+    // Try to find translation for the label
     const translationKey = getTableTranslationKey(japaneseLabel);
 
     if (translationKey) {
@@ -68,12 +68,12 @@ export const getExtractedTableTypeLabel = (
       }
     }
 
-    // Fallback to Japanese label
-    return japaneseLabel;
+    // Fallback to English label
+    return englishLabel;
   }
 
   // Single value - try to get translation
-  const singleValue = japaneseLabel || type;
+  const singleValue = englishLabel || type;
   const translationKey = getTableTranslationKey(singleValue);
 
   if (translationKey) {
@@ -88,26 +88,26 @@ export const getExtractedTableTypeLabel = (
   return singleValue || ExtractedTableType.OTHER;
 };
 
-// Helper function to get translation key from Japanese table label or enum key
+// Helper function to get translation key from English table label or enum key
 const getTableTranslationKey = (value: string): string | null => {
-  // First check if it's a Japanese label
-  const japaneseKeyMap: Record<string, string> = {
-    図面リスト: "diagram_list",
-    仕上表: "finish_schedule",
-    建具表: "door_window_schedule",
-    材料表: "material_table",
-    機器表: "equipment_list",
-    配線表: "wiring_table",
-    配管表: "piping_table",
-    設備機器リスト: "mechanical_equipment",
-    設備機器配置表: "equipment_layout",
-    略号一覧表: "legend_table",
-    スケジュール表: "schedule_table",
-    その他: "other",
+  // First check if it's an English label
+  const englishKeyMap: Record<string, string> = {
+    "Drawing List": "diagram_list",
+    "Finish Schedule": "finish_schedule",
+    "Door/Window Schedule": "door_window_schedule",
+    "Material Table": "material_table",
+    "Equipment List": "equipment_list",
+    "Wiring Table": "wiring_table",
+    "Piping Table": "piping_table",
+    "Mechanical Equipment List": "mechanical_equipment",
+    "Equipment Layout Table": "equipment_layout",
+    "Legend Table": "legend_table",
+    "Schedule Table": "schedule_table",
+    "Other": "other",
   };
 
-  if (japaneseKeyMap[value]) {
-    return japaneseKeyMap[value];
+  if (englishKeyMap[value]) {
+    return englishKeyMap[value];
   }
 
   // Then check if it's an enum key from backend

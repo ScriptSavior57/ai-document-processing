@@ -25,19 +25,19 @@ sys.modules['batch_config'].config = MagicMock(
     S3_BUCKET='test-bucket',
     SQS_QUEUE_URL='https://sqs.us-east-1.amazonaws.com/123456789/test-queue',
     DYNAMODB_TABLE='test-table',
-    db_url='sqlite:///test.db'  # SQLAlchemy用の有効なDB URL
+    db_url='sqlite:///test.db'  # Valid DB URL for SQLAlchemy
 )
 
 
 @pytest.fixture
 def mock_s3_client():
-    """S3クライアントのモック"""
+    """Mock S3 client"""
     return MagicMock(spec=boto3.client('s3'))
 
 
 @pytest.fixture
 def mock_db_session():
-    """DBセッションのモック"""
+    """Mock DB session"""
     session = MagicMock()
     session.execute.return_value = MagicMock()
     return session
@@ -45,7 +45,7 @@ def mock_db_session():
 
 @pytest.fixture
 def sample_batch5_relation():
-    """Batch5形式のサンプルデータ"""
+    """Sample data in Batch5 format"""
     return {
         "relation_type": "floor_to_room",
         "relations": [{
@@ -66,7 +66,7 @@ def sample_batch5_relation():
 
 @pytest.fixture
 def sample_legacy_relation():
-    """レガシー形式のサンプルデータ"""
+    """Sample data in legacy format"""
     return {
         "relation_type": "floors_to_rooms",
         "relations": [{
@@ -85,7 +85,7 @@ def sample_legacy_relation():
 
 @pytest.fixture
 def mock_project():
-    """プロジェクトモック"""
+    """Project mock"""
     project = MagicMock()
     project.id = "test-project-id"
     project.name = "Test Project"
@@ -94,53 +94,53 @@ def mock_project():
 
 @pytest.fixture
 def valid_uuid():
-    """有効なUUID"""
+    """Valid UUID"""
     return "550e8400-e29b-41d4-a716-446655440000"
 
 
 @pytest.fixture
 def invalid_uuid():
-    """無効なUUID"""
+    """Invalid UUID"""
     return "not-a-valid-uuid"
 
 
 @pytest.fixture
 def valid_uploaded_drawing_types():
-    """有効なuploaded_drawing_typeのリスト"""
+    """List of valid uploaded_drawing_type values"""
     return ["design", "structure", "electrical", "mechanical", "other"]
 
 
 @pytest.fixture
 def invalid_uploaded_drawing_types():
-    """無効なuploaded_drawing_typeのリスト"""
+    """List of invalid uploaded_drawing_type values"""
     return ["DESIGN", "Structure", "invalid", "", None, 123, "unknown"]
 
 
 @pytest.fixture
 def japanese_to_english_mapping():
-    """日本語から英語への変換マッピング"""
+    """Legacy type to English conversion mapping"""
     try:
-        from app.shared.constants import DRAWING_TYPE_JA_TO_EN
-        return dict(DRAWING_TYPE_JA_TO_EN)
+        from app.shared.constants import DRAWING_TYPE_LEGACY_MAPPINGS
+        return dict(DRAWING_TYPE_LEGACY_MAPPINGS)
     except ImportError:
         # Fallback for test environment
         return {
-            "意匠図": "design",
-            "構造図": "structure",
-            "電気設備図": "electrical",
-            "機械設備図": "mechanical",
-            "その他": "other",
-            "建築": "design",
-            "電気": "electrical",
-            "機械": "mechanical",
-            "設備": "mechanical",
-            "構造": "structure",
+            "Design Drawing": "design",
+            "Structural Drawing": "structure",
+            "Electrical Equipment Drawing": "electrical",
+            "Mechanical Equipment Drawing": "mechanical",
+            "Other": "other",
+            "Architecture": "design",
+            "Electrical": "electrical",
+            "Mechanical": "mechanical",
+            "Equipment": "mechanical",
+            "Structure": "structure",
         }
 
 
 @pytest.fixture
 def sample_drawing_entity():
-    """サンプルのdrawingエンティティ"""
+    """Sample drawing entity"""
     return {
         "id": "550e8400-e29b-41d4-a716-446655440000",
         "name": "Test Drawing",
@@ -150,7 +150,7 @@ def sample_drawing_entity():
 
 @pytest.fixture
 def sample_floor_entity():
-    """サンプルのfloorエンティティ"""
+    """Sample floor entity"""
     return {
         "id": "550e8400-e29b-41d4-a716-446655440001",
         "name": "Test Floor",
@@ -160,7 +160,7 @@ def sample_floor_entity():
 
 @pytest.fixture
 def sample_room_entity():
-    """サンプルのroomエンティティ"""
+    """Sample room entity"""
     return {
         "id": "550e8400-e29b-41d4-a716-446655440002",
         "name": "Test Room",
@@ -170,7 +170,7 @@ def sample_room_entity():
 
 @pytest.fixture
 def sample_figure_entity():
-    """サンプルのfigureエンティティ"""
+    """Sample figure entity"""
     return {
         "id": "550e8400-e29b-41d4-a716-446655440003",
         "name": "Test Figure",
@@ -180,7 +180,7 @@ def sample_figure_entity():
 
 @pytest.fixture
 def sample_element_entity():
-    """サンプルのelementエンティティ"""
+    """Sample element entity"""
     return {
         "id": "550e8400-e29b-41d4-a716-446655440004",
         "name": "Test Element",

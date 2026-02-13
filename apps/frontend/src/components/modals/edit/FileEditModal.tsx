@@ -128,7 +128,7 @@ export default function FileEditModal({
       return;
     }
 
-    // フルスクリーンローディングを表示
+    // Show fullscreen loading
     setIsUploading(true);
     setIsLoading(true);
     onUploadStart?.();
@@ -144,7 +144,7 @@ export default function FileEditModal({
         await fileService.updateFile(file.id, selectedFile);
       }
 
-      // 成功メッセージ
+      // Success message
       addToast({
         timeout: 2000,
         title: tCommon("success"),
@@ -157,7 +157,7 @@ export default function FileEditModal({
       resetForm();
       onClose();
     } catch (error: any) {
-      // 失敗メッセージ
+      // Error message
       addToast({
         timeout: 4000,
         title: t("updateFailed"),
@@ -165,7 +165,7 @@ export default function FileEditModal({
         color: "danger",
       });
     } finally {
-      // ローディング画面を非表示
+      // Hide loading screen
       setIsUploading(false);
       setIsLoading(false);
       onUploadFinish?.();
@@ -276,7 +276,7 @@ export default function FileEditModal({
         </ModalContent>
       </Modal>
 
-      {/* フルスクリーンローディング */}
+      {/* Fullscreen Loading */}
       <LoadingScreen
         description={t("loading.uploadDescription")}
         isOpen={isUploading}

@@ -1,11 +1,11 @@
 {
   "id": "0c3cf8ab-31c9-4c13-85a6-68c7f2f3a1da",
-  "name": "設備リスト",
+  "name": "Equipment List",
   "generation_id": "G001",
   "file_id": "F001",
   "figure_type": "equipment_list",
-  "columns": ["符号", "名称", "型番", "メーカー", "備考"],
-  "code_column_name": "符号", 
+  "columns": ["Symbol", "Name", "Model Number", "Manufacturer", "Notes"],
+  "code_column_name": "Symbol", 
   "records": [
     {"cells": ["aaa1", "bbb1", "ccc1", "ddd1", "eee1"]},
     {"cells": ["aaa2", "bbb2", "ccc2", "ddd2", "eee2"]},

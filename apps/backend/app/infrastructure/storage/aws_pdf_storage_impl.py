@@ -8,7 +8,7 @@ from app.core.config import Settings  # Import the main Settings class
 
 
 class AWSS3PDFStorageImpl:
-    """AWS S3によるPDFストレージの実装"""
+    """Implementation of PDF storage using AWS S3"""
 
     # Default job folder and allowed categories
     BASE_FOLDER = "Projects"
@@ -16,11 +16,11 @@ class AWSS3PDFStorageImpl:
 
     def __init__(self, region_name: str | None = None):
         """
-        AWS S3クライアントの初期化
+        Initialize AWS S3 client
         Loads configuration using the central Settings class.
 
         Args:
-            region_name (str | None): リージョン名。Noneの場合、環境変数等から自動解決される
+            region_name (str | None): Region name. If None, automatically resolved from environment variables
 
         Raises:
             ValueError: If AWS settings cannot be loaded from the Settings class.
@@ -47,7 +47,7 @@ class AWSS3PDFStorageImpl:
             print(f"An unexpected error occurred during settings load: {e}")
             raise ValueError("Unexpected error initializing AWS S3 settings.") from e
 
-        # S3クライアントの初期化
+        # Initialize S3 client
         self.s3_client = boto3.client(
             "s3",
             region_name=region_name,
@@ -57,39 +57,39 @@ class AWSS3PDFStorageImpl:
 
     def get_pdf_stream(self, file_path: str) -> BytesIO:
         """
-        S3からPDFをメモリストリームとして取得
+        Get PDF from S3 as memory stream
 
         Args:
-            file_path (str): S3内のオブジェクトキー
+            file_path (str): Object key in S3
 
         Returns:
-            BytesIO: PDFのメモリストリーム
+            BytesIO: PDF memory stream
         """
         response = self.s3_client.get_object(Bucket=self.bucket_pdf_files, Key=file_path)
         return BytesIO(response["Body"].read())
 
     def get_pdf_bytes(self, file_path: str) -> bytes:
         """
-        S3からPDFをbytes形式で取得
+        Get PDF from S3 as bytes
 
         Args:
-            file_path (str): S3内のオブジェクトキー
+            file_path (str): Object key in S3
 
         Returns:
-            bytes: PDFのバイトデータ
+            bytes: PDF byte data
         """
         response = self.s3_client.get_object(Bucket=self.bucket_pdf_files, Key=file_path)
         return response["Body"].read()
 
     def list_blobs(self, prefix: str = "") -> list[str]:
         """
-        S3内のPDFオブジェクト一覧を取得
+        Get list of PDF objects in S3
 
         Args:
-            prefix (str): 検索プレフィックス
+            prefix (str): Search prefix
 
         Returns:
-            list[str]: オブジェクトキーのリスト
+            list[str]: List of object keys
         """
         response = self.s3_client.list_objects_v2(
             Bucket=self.bucket_pdf_files, Prefix=prefix
@@ -102,11 +102,11 @@ class AWSS3PDFStorageImpl:
 
     def upload_pdf(self, file_path: str, pdf_bytes: bytes) -> None:
         """
-        PDFをAWS S3にアップロード
+        Upload PDF to AWS S3
 
         Args:
-            file_path (str): アップロードするS3オブジェクトキー
-            pdf_bytes (bytes): アップロードするPDFのバイトデータ
+            file_path (str): S3 object key to upload
+            pdf_bytes (bytes): PDF byte data to upload
         """
         self.s3_client.put_object(
             Bucket=self.bucket_pdf_files,
@@ -117,34 +117,34 @@ class AWSS3PDFStorageImpl:
 
     def exists(self, file_path: str) -> bool:
         """
-        指定されたオブジェクトがS3に存在するかを確認
+        Check if specified object exists in S3
 
         Args:
-            file_path (str): 確認するS3オブジェクトキー
+            file_path (str): S3 object key to check
 
         Returns:
-            bool: 存在する場合はTrue、それ以外はFalse
+            bool: True if exists, False otherwise
         """
         try:
             self.s3_client.head_object(Bucket=self.bucket_pdf_files, Key=file_path)
             return True
         except ClientError as e:
-            # 404エラーの場合はオブジェクトが存在しない
+            # 404 error means object does not exist
             if e.response["Error"]["Code"] == "404":
                 return False
-            # その他のエラーの場合は例外を発生させる
+            # Raise exception for other errors
             raise
 
     def create_presigned_url(self, file_path: str, expiration: int = 3600) -> str:
         """
-        S3オブジェクトへの署名付きURLを生成（ダウンロード用）
+        Generate signed URL for S3 object (for download)
 
         Args:
-            file_path (str): S3オブジェクトキー
-            expiration (int): URLの有効期限（秒）
+            file_path (str): S3 object key
+            expiration (int): URL expiration time (seconds)
 
         Returns:
-            str: 署名付きURL
+            str: Signed URL
         """
         try:
             url = self.s3_client.generate_presigned_url(
@@ -164,15 +164,15 @@ class AWSS3PDFStorageImpl:
         content_type: str = "application/pdf",
     ) -> str:
         """
-        S3オブジェクトアップロード用の署名付きURLを生成
+        Generate signed URL for S3 object upload
 
         Args:
-            file_path (str): S3オブジェクトキー
-            expiration (int): URLの有効期限（秒）
-            content_type (str): アップロードするファイルのコンテンツタイプ
+            file_path (str): S3 object key
+            expiration (int): URL expiration time (seconds)
+            content_type (str): Content type of file to upload
 
         Returns:
-            str: 署名付きアップロードURL
+            str: Signed upload URL
         """
         try:
             url = self.s3_client.generate_presigned_url(
@@ -193,18 +193,18 @@ class AWSS3PDFStorageImpl:
         self, file_name: str, category: str, expiration: int = 3600
     ) -> str:
         """
-        カテゴリを使用してPDFアップロード用の署名付きURLを生成
+        Generate signed URL for PDF upload using category
 
         Args:
-            file_name (str): アップロードするファイル名
-            category (str): ファイルのカテゴリ（Drawing, Drawing, Figures, Equipment, Room, Floor）
-            expiration (int): URLの有効期限（秒）
+            file_name (str): File name to upload
+            category (str): File category (Drawing, Drawing, Figures, Equipment, Room, Floor)
+            expiration (int): URL expiration time (seconds)
 
         Returns:
-            str: 署名付きアップロードURL
+            str: Signed upload URL
 
         Raises:
-            ValueError: カテゴリが許可されていない場合
+            ValueError: If category is not allowed
         """
         if category not in self.ALLOWED_CATEGORIES:
             raise ValueError(
@@ -216,16 +216,16 @@ class AWSS3PDFStorageImpl:
 
     def list_files_by_category(self, category: str) -> list[str]:
         """
-        特定のカテゴリ内のファイル一覧を取得
+        Get list of files in specific category
 
         Args:
-            category (str): ファイルのカテゴリ
+            category (str): File category
 
         Returns:
-            list[str]: ファイルキーのリスト
+            list[str]: List of file keys
 
         Raises:
-            ValueError: カテゴリが許可されていない場合
+            ValueError: If category is not allowed
         """
         if category not in self.ALLOWED_CATEGORIES:
             raise ValueError(

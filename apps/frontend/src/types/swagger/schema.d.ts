@@ -52,8 +52,8 @@ export interface paths {
       cookie?: never;
     };
     /**
-     * ログアウト
-     * @description ログアウトを行います。
+     * Logout
+     * @description Performs logout.
      */
     get: operations["logout_api_v1_logout_get"];
     put?: never;
@@ -72,8 +72,8 @@ export interface paths {
       cookie?: never;
     };
     /**
-     * 管理者権限保護
-     * @description 管理者権限が必要なAPIです。
+     * Administrator Protected
+     * @description API that requires administrator permissions.
      */
     get: operations["administrator_protected_route_api_v1_administrator_protected_get"];
     put?: never;
@@ -92,8 +92,8 @@ export interface paths {
       cookie?: never;
     };
     /**
-     * マネージャー権限保護
-     * @description マネージャー権限が必要なAPIです。
+     * Manager Protected
+     * @description API that requires manager permissions.
      */
     get: operations["manager_protected_route_api_v1_manager_protected_get"];
     put?: never;
@@ -112,8 +112,8 @@ export interface paths {
       cookie?: never;
     };
     /**
-     * 編集者権限保護
-     * @description 編集者権限が必要なAPIです。
+     * Editor Protected
+     * @description API that requires editor permissions.
      */
     get: operations["editor_protected_route_api_v1_editor_protected_get"];
     put?: never;
@@ -132,8 +132,8 @@ export interface paths {
       cookie?: never;
     };
     /**
-     * 公開API
-     * @description 公開APIです。
+     * Public API
+     * @description Public API.
      */
     get: operations["public_route_api_v1_public_get"];
     put?: never;
@@ -1964,8 +1964,8 @@ export interface components {
       name: string;
       /**
        * Extractedtype
-       * @description Type extracted from processing (Japanese)
-       * @example 建築
+       * @description Type extracted from processing
+       * @example Architecture
        */
       extractedType?: string | null;
       /**
@@ -2065,8 +2065,8 @@ export interface components {
       name?: string | null;
       /**
        * Extractedtype
-       * @description Type extracted from processing (Japanese)
-       * @example 建築
+       * @description Type extracted from processing
+       * @example Architecture
        */
       extractedType?: string | null;
       /**
@@ -3521,10 +3521,10 @@ export interface components {
       /**
        * Columns
        * @example [
-       *       "番号",
-       *       "盤名称",
-       *       "重量(kg)",
-       *       "盤高さ"
+       *       "Number",
+       *       "Panel Name",
+       *       "Weight(kg)",
+       *       "Panel Height"
        *     ]
        */
       columns?: unknown[] | null;
@@ -3596,10 +3596,10 @@ export interface components {
       /**
        * Columns
        * @example [
-       *       "番号",
-       *       "盤名称",
-       *       "重量(kg)",
-       *       "盤高さ"
+       *       "Number",
+       *       "Panel Name",
+       *       "Weight(kg)",
+       *       "Panel Height"
        *     ]
        */
       columns?: unknown[] | null;
@@ -3673,10 +3673,10 @@ export interface components {
       /**
        * Columns
        * @example [
-       *       "番号",
-       *       "盤名称",
-       *       "重量(kg)",
-       *       "盤高さ"
+       *       "Number",
+       *       "Panel Name",
+       *       "Weight(kg)",
+       *       "Panel Height"
        *     ]
        */
       columns?: unknown[] | null;
@@ -3705,10 +3705,10 @@ export interface components {
       /**
        * Columns
        * @example [
-       *       "番号",
-       *       "盤名称",
-       *       "重量(kg)",
-       *       "盤高さ"
+       *       "Number",
+       *       "Panel Name",
+       *       "Weight(kg)",
+       *       "Panel Height"
        *     ]
        */
       columns?: unknown[] | null;

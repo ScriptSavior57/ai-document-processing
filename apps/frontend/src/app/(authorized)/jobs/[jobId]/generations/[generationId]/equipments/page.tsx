@@ -248,7 +248,7 @@ export default function EquipmentListPage() {
                 <Heading icon={<FileIcon />} title={tJob("jobManagement")} />
                 <Breadcrumb crumbs={equipmentListCrumbs} />
               </div>
-              {/* TODO: 将来的に新規作成が必要な場合は以下のコメントアウトを解除 */}
+              {/* TODO: Uncomment below if create functionality is needed in the future */}
               {/* <PrimaryButton icon={<PlusIcon />} onClick={handleCreateClick}>
                 {t("createEquipment")}
               </PrimaryButton> */}

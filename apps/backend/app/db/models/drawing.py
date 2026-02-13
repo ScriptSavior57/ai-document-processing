@@ -19,7 +19,7 @@ class Drawing(Base):
     file = Column(String(255), nullable=True)  # File name (e.g., "F002.pdf")
     uploaded_file_id = Column(CHAR(36), ForeignKey("files.id"), nullable=True)  # Foreign key to files table
     page = Column(Integer, nullable=True)  # Page number in the PDF file
-    extracted_type = Column(String(100), nullable=True)  # Type extracted from processing (e.g., "建築")
+    extracted_type = Column(String(100), nullable=True)  # Type extracted from processing (e.g., "Architecture")
     uploaded_drawing_type = Column(SQLAlchemyEnum(DrawingTypeEnum), nullable=True)  # enum: design | structure | electrical | mechanical | other
     job_id = Column(CHAR(36), ForeignKey("jobs.id"), nullable=True)
 

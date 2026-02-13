@@ -895,41 +895,41 @@ class ApplicationJobServiceImpl(ApplicationJobServiceInterface):
                         # Add entity-specific fields matching UI display (union of list + detail views)
                         if entity_type_name == 'drawings':
                             # UI fields from list + detail views:
-                            # List: ID, 抽出元ファイル名, ページ, 名前, 抽出済み図面種類
-                            # Detail: ID, 図面名, 図面タイプ, ソースファイル名, ページ, 抽出タイプ
+                            # List: ID, Source File Name, Page, Name, Extracted Drawing Type
+                            # Detail: ID, Drawing Name, Drawing Type, Source File Name, Page, Extracted Type
                             entity_dict.update({
-                                'file': getattr(entity, 'file', '') or '',          # ソースファイル名/抽出元ファイル名
-                                'page': getattr(entity, 'page', '') or '',          # ページ
-                                'extracted_type': getattr(entity, 'extracted_type', '') or ''  # 抽出タイプ/抽出済み図面種類
-                                # uploaded_drawing_type already added above as 図面タイプ
+                                'file': getattr(entity, 'file', '') or '',          # Source file name
+                                'page': getattr(entity, 'page', '') or '',          # Page
+                                'extracted_type': getattr(entity, 'extracted_type', '') or ''  # Extracted type
+                                # uploaded_drawing_type already added above as drawing type
                             })
                         elif entity_type_name == 'table_figures':
                             # UI fields from list + detail views:
-                            # List: ID, 表名, 抽出タイプ (based on previous analysis)
-                            # Detail: ID, 表名, 抽出タイプ
+                            # List: ID, Table Name, Extracted Type (based on previous analysis)
+                            # Detail: ID, Table Name, Extracted Type
                             entity_dict.update({
-                                'extracted_type': getattr(entity, 'extracted_type', '') or ''  # 抽出タイプ
+                                'extracted_type': getattr(entity, 'extracted_type', '') or ''  # Extracted type
                                 # uploaded_drawing_type already added above
                             })
                         elif entity_type_name == 'floors':
                             # UI fields from list + detail views:
-                            # List: ID, フロア名
-                            # Detail: ID, フロア名
+                            # List: ID, Floor Name
+                            # Detail: ID, Floor Name
                             # No additional fields beyond base (id, name, uploaded_drawing_type)
                             pass
                         elif entity_type_name == 'rooms':
                             # UI fields from list + detail views:
-                            # List: ID, 部屋名
-                            # Detail: ID, 部屋名
+                            # List: ID, Room Name
+                            # Detail: ID, Room Name
                             # No additional fields beyond base (id, name, uploaded_drawing_type)
                             pass
                         elif entity_type_name == 'equipments':
                             # UI fields from list + detail views (based on previous analysis):
-                            # List: ID, 設備名, 設備コード
-                            # Detail: ID, 設備名, 設備コード, 抽出タイプ
+                            # List: ID, Equipment Name, Equipment Code
+                            # Detail: ID, Equipment Name, Equipment Code, Extracted Type
                             entity_dict.update({
-                                'code': getattr(entity, 'code', '') or '',            # 設備コード
-                                'extracted_type': getattr(entity, 'extracted_type', '') or ''  # 抽出タイプ
+                                'code': getattr(entity, 'code', '') or '',            # Equipment code
+                                'extracted_type': getattr(entity, 'extracted_type', '') or ''  # Extracted type
                                 # uploaded_drawing_type already added above
                             })
                         entity_dicts.append(entity_dict)

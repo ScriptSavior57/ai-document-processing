@@ -72,34 +72,34 @@ export const LEGACY_DIAGRAM_TYPES = {
   OTHER: "DiagramTypeEn.OTHER",
 } as const;
 
-// Extracted Drawing Types with Japanese labels (new API)
+// Extracted Drawing Types with English labels (new API)
 export enum ExtractedDrawingType {
-  DRAWING_LIST = "図面リスト",
-  PLAN = "平面図",
-  ELEVATION = "立面図",
-  SECTION = "断面図",
-  DETAIL = "詳細図",
-  WIRING = "配線図",
-  LAYOUT = "レイアウト図",
-  SCHEDULE = "スケジュール図",
-  DIAGRAM = "系統図",
-  NOTE = "特記仕様書",
-  OTHER = "その他",
+  DRAWING_LIST = "Drawing List",
+  PLAN = "Plan",
+  ELEVATION = "Elevation",
+  SECTION = "Section",
+  DETAIL = "Detail",
+  WIRING = "Wiring Diagram",
+  LAYOUT = "Layout Diagram",
+  SCHEDULE = "Schedule Diagram",
+  DIAGRAM = "System Drawing",
+  NOTE = "Specification Note",
+  OTHER = "Other",
 }
 
 // Legacy extracted diagram types (for backward compatibility)
 export enum ExtractedDiagramType {
-  DIAGRAM_LIST = "図面リスト",
-  PLAN = "平面図",
-  ELEVATION = "立面図",
-  SECTION = "断面図",
-  DETAIL = "詳細図",
-  WIRING = "配線図",
-  LAYOUT = "レイアウト図",
-  SCHEDULE = "スケジュール図",
-  DIAGRAM = "系統図",
-  NOTE = "特記仕様書",
-  OTHER = "その他",
+  DIAGRAM_LIST = "Drawing List",
+  PLAN = "Plan",
+  ELEVATION = "Elevation",
+  SECTION = "Section",
+  DETAIL = "Detail",
+  WIRING = "Wiring Diagram",
+  LAYOUT = "Layout Diagram",
+  SCHEDULE = "Schedule Diagram",
+  DIAGRAM = "System Drawing",
+  NOTE = "Specification Note",
+  OTHER = "Other",
 }
 
 // Helper function to get language-appropriate label for extracted drawing type (new API)
@@ -109,14 +109,14 @@ export const getExtractedDrawingTypeLabel = (
 ): string => {
   if (!type) return "—";
 
-  // Handle backend format that might contain both languages: "平面図 | drawing"
+  // Handle backend format that might contain both languages: "Plan | drawing"
   const parts = type.split(" | ");
   const japaneseLabel = parts[0]?.trim();
   const englishLabel = parts[1]?.trim();
 
-  // If we have both parts, try to get translation first, then fallback to Japanese
+  // If we have both parts, try to get translation first, then fallback to English
   if (parts.length === 2 && japaneseLabel && englishLabel) {
-    // Try to find translation for the Japanese label
+    // Try to find translation for the label
     const translationKey = getTranslationKey(japaneseLabel);
 
     if (translationKey) {
@@ -127,12 +127,12 @@ export const getExtractedDrawingTypeLabel = (
       }
     }
 
-    // Fallback to Japanese label
-    return japaneseLabel;
+    // Fallback to English label
+    return englishLabel;
   }
 
   // Single value - try to get translation
-  const singleValue = japaneseLabel || type;
+  const singleValue = englishLabel || type;
   const translationKey = getTranslationKey(singleValue);
 
   if (translationKey) {
@@ -150,25 +150,25 @@ export const getExtractedDrawingTypeLabel = (
 // Legacy helper function (for backward compatibility)
 export const getExtractedDiagramTypeLabel = getExtractedDrawingTypeLabel;
 
-// Helper function to get translation key from Japanese label or enum key
+// Helper function to get translation key from English label or enum key
 const getTranslationKey = (value: string): string | null => {
-  // First check if it's a Japanese label
-  const japaneseKeyMap: Record<string, string> = {
-    図面リスト: "drawing_list",
-    平面図: "plan",
-    立面図: "elevation",
-    断面図: "section",
-    詳細図: "detail",
-    配線図: "wiring",
-    レイアウト図: "layout",
-    スケジュール図: "schedule",
-    系統図: "diagram",
-    特記仕様書: "note",
-    その他: "other",
+  // First check if it's an English label
+  const englishKeyMap: Record<string, string> = {
+    "Drawing List": "drawing_list",
+    "Plan": "plan",
+    "Elevation": "elevation",
+    "Section": "section",
+    "Detail": "detail",
+    "Wiring Diagram": "wiring",
+    "Layout Diagram": "layout",
+    "Schedule Diagram": "schedule",
+    "System Drawing": "diagram",
+    "Specification Note": "note",
+    "Other": "other",
   };
 
-  if (japaneseKeyMap[value]) {
-    return japaneseKeyMap[value];
+  if (englishKeyMap[value]) {
+    return englishKeyMap[value];
   }
 
   // Then check if it's an enum key from backend

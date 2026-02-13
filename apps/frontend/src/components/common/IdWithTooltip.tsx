@@ -8,7 +8,7 @@ interface IdWithTooltipProps {
 }
 
 /**
- * 6文字+... and tooltip
+ * 6 characters + ... and tooltip
  */
 export default function IdWithTooltip({
   id,

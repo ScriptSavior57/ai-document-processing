@@ -50,7 +50,7 @@ class StepFunctionClientLocalStack(StepFunctionClientInterface):
     ) -> Dict[str, Any]:
         """Start execution in LocalStack."""
         try:
-            # LocalStack用のARN調整
+            # ARN adjustment for LocalStack
             if not state_machine_arn.startswith("arn:"):
                 state_machine_arn = f"arn:aws:states:us-east-1:000000000000:stateMachine:{state_machine_arn}"
 

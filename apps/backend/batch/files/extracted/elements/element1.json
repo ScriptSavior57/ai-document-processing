@@ -1,6 +1,6 @@
 {
   "id": "E001",
-  "name": "コンセント",
+  "name": "Outlet",
   "code": "C-1",
   "extracted_type": "dummy_type",
   "uploaded_drawing_type": "electrical"

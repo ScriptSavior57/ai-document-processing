@@ -1,17 +1,17 @@
 {
   "id": "FIG002",
-  "name": "配電盤リスト",
+  "name": "Distribution Panel List",
   "columns": [
-    "記号",
-    "名称",
-    "型式",
-    "容量"
+    "Symbol",
+    "Name",
+    "Model",
+    "Capacity"
   ],
   "records": [
     {
       "cells": [
         "P-1",
-        "分電盤",
+        "Distribution Panel",
         "DP-100",
         "30A"
       ]
@@ -19,7 +19,7 @@
     {
       "cells": [
         "P-2",
-        "制御盤",
+        "Control Panel",
         "CP-200",
         "50A"
       ]
@@ -27,13 +27,13 @@
     {
       "cells": [
         "P-3",
-        "動力盤",
+        "Power Panel",
         "MP-300",
         "100A"
       ]
     }
   ],
-  "column_with_code": "記号",
-  "extracted_type": "設備リスト",
+  "column_with_code": "Symbol",
+  "extracted_type": "Equipment List",
   "uploaded_drawing_type": "structure"
 }

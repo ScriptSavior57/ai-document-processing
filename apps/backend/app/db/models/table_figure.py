@@ -16,7 +16,7 @@ class TableFigure(Base):
         CHAR(36), primary_key=True, index=True, default=lambda: str(uuid.uuid4())
     )
     name = Column(String(255), nullable=False)
-    extracted_type = Column(String(100), nullable=True)  # Japanese type (e.g., "凡例")
+    extracted_type = Column(String(100), nullable=True)  # Extracted type (e.g., "Legend")
     uploaded_drawing_type = Column(SQLAlchemyEnum(DrawingTypeEnum), nullable=True)  # enum type
 
     # JSON fields to store table_figure data

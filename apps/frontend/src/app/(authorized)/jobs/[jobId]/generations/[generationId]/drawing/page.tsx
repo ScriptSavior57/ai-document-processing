@@ -169,7 +169,7 @@ export default function DiagramListPage() {
       returnVal === "—" ||
       returnVal.toLowerCase().includes("dummy") ||
       returnVal.includes("Unknown") ||
-      returnVal.includes("不明")
+      returnVal.includes("Unknown")
     ) {
       return { text: returnVal, isDummy: true };
     }
@@ -281,7 +281,7 @@ export default function DiagramListPage() {
         );
       },
     },
-    // 作成日時カラム（非表示）
+    // Created date column (hidden)
     // {
     //   key: "createdAt",
     //   label: tCommon("createdAt"),
@@ -295,7 +295,7 @@ export default function DiagramListPage() {
     //     </div>
     //   ),
     // },
-    // 操作カラム（非表示）
+    // Actions column (hidden)
     // {
     //   key: "actions",
     //   label: tCommon("actions"),

@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 @dataclass
 class ExcelFile:
-    """Excelファイル値オブジェクト"""
+    """Excel file value object"""
 
     filename: str
     content: bytes

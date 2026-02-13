@@ -319,7 +319,7 @@ export default function RoomListPage() {
         );
       },
     },
-    // TODO: 作成日時カラムは削除 - 将来的に必要な場合は以下のコメントアウトを解除
+    // TODO: Created date column removed - uncomment below if needed in the future
     // {
     //   key: "createdAt",
     //   label: tCommon("created"),
@@ -332,7 +332,7 @@ export default function RoomListPage() {
     //     </div>
     //   ),
     // },
-    // TODO: 操作カラムは削除 - 将来的に必要な場合は以下のコメントアウトを解除
+    // TODO: Actions column removed - uncomment below if needed in the future
     // {
     //   key: "actions",
     //   label: tCommon("actions"),

@@ -120,7 +120,7 @@ export default function JobEditModal({
     if (!isSubmitting) {
       setIsSubmitting(true);
       try {
-        // 築年数を固定値2025に設定
+        // Set construction year to fixed value 2025
         await onSubmit({
           ...formData,
           yearBuilt: 2025,

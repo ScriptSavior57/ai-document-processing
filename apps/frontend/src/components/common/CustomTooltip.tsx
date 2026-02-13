@@ -22,7 +22,7 @@ export default function CustomTooltip({
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [showTooltip, setShowTooltip] = useState(false);
 
-  // マウス位置を追跡
+  // Track mouse position
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       setMousePos({ x: e.clientX, y: e.clientY });
@@ -35,7 +35,7 @@ export default function CustomTooltip({
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, [isHovered]);
 
-  // 遅延表示処理
+  // Delayed display handling
   useEffect(() => {
     let timeoutId: NodeJS.Timeout;
 
@@ -66,7 +66,7 @@ export default function CustomTooltip({
     >
       {children}
 
-      {/* カスタムTooltip */}
+      {/* Custom Tooltip */}
       {showTooltip && (
         <div
           className="fixed z-50 pointer-events-none"

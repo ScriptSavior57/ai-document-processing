@@ -1,17 +1,17 @@
 {
   "id": "FIG001",
-  "name": "設備リスト1",
+  "name": "Equipment List 1",
   "columns": [
-    "番号",
-    "盤名称",
-    "重量(kg)",
-    "盤高さ"
+    "Number",
+    "Panel Name",
+    "Weight(kg)",
+    "Panel Height"
   ],
   "records": [
     {
       "cells": [
         "A-1",
-        "エアコン",
+        "Air Conditioner",
         "50",
         "2.0m"
       ]
@@ -19,7 +19,7 @@
     {
       "cells": [
         "A-2",
-        "換気扇",
+        "Ventilation Fan",
         "15",
         "0.3m"
       ]
@@ -27,13 +27,13 @@
     {
       "cells": [
         "L-1",
-        "照明器具",
+        "Lighting Fixture",
         "5",
         "0.1m"
       ]
     }
   ],
-  "column_with_code": "番号",
-  "extracted_type": "凡例",
+  "column_with_code": "Number",
+  "extracted_type": "Legend",
   "uploaded_drawing_type": "structure"
 }

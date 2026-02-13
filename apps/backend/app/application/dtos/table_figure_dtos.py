@@ -15,7 +15,7 @@ class ApplicationTableFigureResponseDto(ApplicationBaseResponse):
     name: str
     extractedType: Optional[str] = Field(None, example="dummy_type")
     uploadedDrawingType: Optional[str] = Field(None, example="design")
-    columns: Optional[list] = Field(None, alias="columns", example=['番号', '盤名称', '重量(kg)', '盤高さ'])
+    columns: Optional[list] = Field(None, alias="columns", example=['Number', 'Panel Name', 'Weight(kg)', 'Panel Height'])
     columnWithCode: Optional[str] = Field(None, example=None)
     records: Optional[list] = Field(None, alias="records", example=[])
     jobId: Optional[str] = Field(None, description="Job ID")
@@ -36,7 +36,7 @@ class ApplicationTableFigureExpandResponseDto(ApplicationTableFigureResponseDto)
 
 class ApplicationTableFigureCreateRequestDto(BaseModel):
     name: str = Field(..., min_length=1, max_length=255)
-    columns: Optional[list] = Field(None, alias="columns", example=['番号', '盤名称', '重量(kg)', '盤高さ'])
+    columns: Optional[list] = Field(None, alias="columns", example=['Number', 'Panel Name', 'Weight(kg)', 'Panel Height'])
     columnWithCode: Optional[str] = Field(None, example=None)
     records: Optional[list] = Field(None, alias="records", example=[])
     jobId: Optional[str] = Field(None, description="Job ID")
@@ -45,7 +45,7 @@ class ApplicationTableFigureCreateRequestDto(BaseModel):
 
 class ApplicationTableFigureUpdateRequestDto(BaseModel):
     name: Optional[str] = Field(None, min_length=1, max_length=255)
-    columns: Optional[list] = Field(None, alias="columns", example=['番号', '盤名称', '重量(kg)', '盤高さ'])
+    columns: Optional[list] = Field(None, alias="columns", example=['Number', 'Panel Name', 'Weight(kg)', 'Panel Height'])
     columnWithCode: Optional[str] = Field(None, example=None)
     records: Optional[list] = Field(None, alias="records", example=[])
     jobId: Optional[str] = Field(None, description="Job ID")

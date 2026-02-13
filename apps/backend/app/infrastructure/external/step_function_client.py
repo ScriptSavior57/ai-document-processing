@@ -27,12 +27,12 @@ class StepFunctionClient:
                                          or AWS credentials file.
         """
         try:
-            # LocalStack環境の判定
+            # Determine LocalStack environment
             config = get_config()
             self.is_local = config.environment == "local"
 
             if config.environment == "local":
-                # LocalStack設定
+                # LocalStack configuration
                 self.stepfunctions_client = boto3.client(
                     'stepfunctions',
                     region_name=config.aws.region,
@@ -43,7 +43,7 @@ class StepFunctionClient:
                 logger.info("StepFunctionClient initialized for LocalStack")
 
             else:
-                # AWS設定
+                # AWS configuration
                 print("-------------")
                 self.stepfunctions_client = boto3.client(
                     'stepfunctions',
@@ -77,9 +77,9 @@ class StepFunctionClient:
             Exception: For other unexpected errors.
         """
         try:
-            # LocalStack用のARN調整
+            # ARN adjustment for LocalStack
             if self.is_local and not state_machine_arn.startswith("arn:"):
-                # 名前だけの場合、LocalStack用のARNを生成
+                # If only name is provided, generate ARN for LocalStack
                 state_machine_arn = f"arn:aws:states:us-east-1:000000000000:stateMachine:{state_machine_arn}"
 
             logger.info(f"Starting Step Functions execution for state machine: {state_machine_arn}")

@@ -88,7 +88,7 @@ export const CustomSearchWithType = ({
             onChange={(e) => onSearchTypeChange(e.target.value as SearchType)}
           />
           <span className="text-sm font-medium text-gray-900">
-            {t("searchByJobNumber", { ns: "jobs" }) || "ジョブ番号"}
+            {t("searchByJobNumber", { ns: "jobs" }) || "Job Number"}
           </span>
         </label>
         <label className="flex items-center gap-2 cursor-pointer">
@@ -101,7 +101,7 @@ export const CustomSearchWithType = ({
             onChange={(e) => onSearchTypeChange(e.target.value as SearchType)}
           />
           <span className="text-sm font-medium text-gray-900">
-            {t("searchByJobName", { ns: "jobs" }) || "名称"}
+            {t("searchByJobName", { ns: "jobs" }) || "Name"}
           </span>
         </label>
       </div>

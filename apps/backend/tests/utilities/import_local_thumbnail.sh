@@ -34,27 +34,27 @@ count_s3_files() {
 
 # Function to delete all files in bucket for the project
 delete_project_files() {
-    echo -e "${YELLOW}⚠️  警告: LocalStackのバケット内のProject4データを全て削除します${NC}"
-    echo -e "   バケット: ${BUCKET_NAME}"
-    echo -e "   プロジェクト: ${PROJECT_ID}"
+    echo -e "${YELLOW}⚠️  Warning: Will delete all Project4 data in LocalStack bucket${NC}"
+    echo -e "   Bucket: ${BUCKET_NAME}"
+    echo -e "   Project: ${PROJECT_ID}"
     echo ""
-    read -p "続行しますか？ (yes/no): " -n 3 -r
+    read -p "Continue? (yes/no): " -n 3 -r
     echo ""
     
     if [[ ! $REPLY =~ ^[Yy][Ee][Ss]$ ]]; then
-        echo -e "${RED}❌ 処理を中止しました${NC}"
+        echo -e "${RED}❌ Operation cancelled${NC}"
         exit 1
     fi
     
-    echo -e "${YELLOW}🗑️  既存データ削除中...${NC}"
+    echo -e "${YELLOW}🗑️  Deleting existing data...${NC}"
     aws_cmd s3 rm "s3://${BUCKET_NAME}/${PROJECT_ID}/" --recursive 2>/dev/null || true
-    echo -e "${GREEN}✅ 既存データ削除完了${NC}"
+    echo -e "${GREEN}✅ Existing data deletion completed${NC}"
 }
 
 # Function to ensure bucket exists
 ensure_bucket() {
     if ! aws_cmd s3api head-bucket --bucket "${BUCKET_NAME}" 2>/dev/null; then
-        echo -e "${YELLOW}⚠️  バケット ${BUCKET_NAME} が存在しません。作成します...${NC}"
+        echo -e "${YELLOW}⚠️  Bucket ${BUCKET_NAME} does not exist. Creating...${NC}"
         aws_cmd s3api create-bucket --bucket "${BUCKET_NAME}" --region us-east-1
         
         # Set CORS configuration
@@ -69,9 +69,9 @@ ensure_bucket() {
                 }
             ]
         }'
-        echo -e "${GREEN}✅ バケット作成完了${NC}"
+        echo -e "${GREEN}✅ Bucket creation completed${NC}"
     else
-        echo -e "${GREEN}✅ バケット ${BUCKET_NAME} 存在確認${NC}"
+        echo -e "${GREEN}✅ Bucket ${BUCKET_NAME} exists${NC}"
     fi
 }
 
@@ -104,11 +104,11 @@ upload_thumbnails() {
     fi
     
     if [ $count -eq 0 ]; then
-        echo -e "${YELLOW}⚠️  ${type}: ファイルが見つかりません${NC}"
+        echo -e "${YELLOW}⚠️  ${type}: Files not found${NC}"
         return
     fi
     
-    echo -e "\n${GREEN}📤 ${type} アップロード開始 (${count}ファイル)${NC}"
+    echo -e "\n${GREEN}📤 ${type} upload started (${count} files)${NC}"
     
     # Upload each file
     for file in "$dir"/*.png; do
@@ -118,16 +118,16 @@ upload_thumbnails() {
             
             if upload_file_to_container "$file" "$s3_key"; then
                 ((success++))
-                echo -ne "\r  進捗: ${success}/${count} (成功: ${success}, 失敗: ${failed})"
+                echo -ne "\r  Progress: ${success}/${count} (Success: ${success}, Failed: ${failed})"
             else
                 ((failed++))
-                echo -ne "\r  進捗: $((success + failed))/${count} (成功: ${success}, 失敗: ${failed})"
+                echo -ne "\r  Progress: $((success + failed))/${count} (Success: ${success}, Failed: ${failed})"
             fi
         fi
     done
     
     echo ""
-    echo -e "  ${GREEN}✅ ${type}: 成功 ${success}/${count}${NC}"
+    echo -e "  ${GREEN}✅ ${type}: Success ${success}/${count}${NC}"
 }
 
 # Main execution
@@ -135,14 +135,14 @@ main() {
     echo -e "${GREEN}=== Project4 Thumbnails Import Script ===${NC}"
     echo -e "LocalStack Endpoint: ${LOCALSTACK_ENDPOINT}"
     echo -e "LocalStack Container: ${LOCALSTACK_CONTAINER}"
-    echo -e "バケット名: ${BUCKET_NAME}"
-    echo -e "プロジェクトID: ${PROJECT_ID}"
+    echo -e "Bucket Name: ${BUCKET_NAME}"
+    echo -e "Project ID: ${PROJECT_ID}"
     echo ""
     
     # Check if ZIP file exists
     if [ ! -f "${ZIP_FILE}" ]; then
-        echo -e "${RED}❌ エラー: ${ZIP_FILE} が見つかりません${NC}"
-        echo -e "   現在のディレクトリ: $(pwd)"
+        echo -e "${RED}❌ Error: ${ZIP_FILE} not found${NC}"
+        echo -e "   Current directory: $(pwd)"
         exit 1
     fi
     
@@ -153,9 +153,9 @@ main() {
     ensure_bucket
     
     # Extract ZIP file
-    echo -e "\n${YELLOW}📦 ZIPファイル展開中...${NC}"
+    echo -e "\n${YELLOW}📦 Extracting ZIP file...${NC}"
     unzip -q -o "${ZIP_FILE}" -d "${EXTRACT_DIR}"
-    echo -e "${GREEN}✅ 展開完了${NC}"
+    echo -e "${GREEN}✅ Extraction completed${NC}"
     
     # Upload thumbnails by type
     for type in drawings elements figures floors rooms; do
@@ -163,21 +163,21 @@ main() {
     done
     
     # Show summary
-    echo -e "\n${GREEN}=== アップロード完了サマリー ===${NC}"
-    echo -e "プロジェクトID: ${PROJECT_ID}"
-    echo -e "バケット: ${BUCKET_NAME}"
+    echo -e "\n${GREEN}=== Upload Completion Summary ===${NC}"
+    echo -e "Project ID: ${PROJECT_ID}"
+    echo -e "Bucket: ${BUCKET_NAME}"
     echo ""
     
     # Count files in S3
     for type in drawings elements figures floors rooms; do
         count=$(count_s3_files "$type")
-        printf "  %-10s: %3s ファイル\n" "$type" "$count"
+        printf "  %-10s: %3s files\n" "$type" "$count"
     done
     
     echo ""
-    echo -e "${GREEN}✅ 全ての処理が完了しました！${NC}"
+    echo -e "${GREEN}✅ All processing completed!${NC}"
     echo ""
-    echo -e "S3パス:"
+    echo -e "S3 Path:"
     echo -e "  s3://${BUCKET_NAME}/${PROJECT_ID}/extracted/"
     echo ""
     echo -e "LocalStack S3 Browser:"
@@ -186,8 +186,8 @@ main() {
 
 # Check if LocalStack container is running
 if ! docker ps --format "table {{.Names}}" | grep -q "^${LOCALSTACK_CONTAINER}$"; then
-    echo -e "${RED}❌ エラー: LocalStackコンテナ '${LOCALSTACK_CONTAINER}' が起動していません${NC}"
-    echo -e "   docker-compose.local.yml でLocalStackを起動してください:"
+    echo -e "${RED}❌ Error: LocalStack container '${LOCALSTACK_CONTAINER}' is not running${NC}"
+    echo -e "   Please start LocalStack with docker-compose.local.yml:"
     echo -e "   ${YELLOW}docker compose -f docker-compose.local.yml up -d localstack${NC}"
     exit 1
 fi

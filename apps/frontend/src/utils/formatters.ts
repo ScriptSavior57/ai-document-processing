@@ -1,11 +1,11 @@
 /**
- * ID表示用のフォーマッター関数
+ * Formatter functions for ID display
  */
 
 /**
- * IDを6文字+...の形式で短縮表示する
- * @param id - 元のID文字列
- * @returns 短縮されたID文字列
+ * Truncates ID to 6 characters + ... format
+ * @param id - Original ID string
+ * @returns Truncated ID string
  */
 export const truncateId = (id: string): string => {
   if (!id) return "";

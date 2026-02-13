@@ -106,8 +106,8 @@ def me(
 @router.get(
     "/logout",
     response_model=None,
-    summary="ログアウト",
-    description="ログアウトを行います。",
+    summary="Logout",
+    description="Performs logout.",
 )
 def logout(response: Response):
     """Logout the user by deleting the access token cookie."""
@@ -118,8 +118,8 @@ def logout(response: Response):
 
 @router.get(
     "/administrator-protected",
-    summary="管理者権限保護",
-    description="管理者権限が必要なAPIです。",
+    summary="Administrator Protected",
+    description="API that requires administrator permissions.",
 )
 def administrator_protected_route(
     user=Depends(require_roles(UserRole.ADMINISTRATOR)),
@@ -132,8 +132,8 @@ def administrator_protected_route(
 
 @router.get(
     "/manager-protected",
-    summary="マネージャー権限保護",
-    description="マネージャー権限が必要なAPIです。",
+    summary="Manager Protected",
+    description="API that requires manager permissions.",
 )
 def manager_protected_route(user=Depends(require_roles(UserRole.MANAGER))):
     # If we received a JSONResponse from require_roles, just return it
@@ -144,8 +144,8 @@ def manager_protected_route(user=Depends(require_roles(UserRole.MANAGER))):
 
 @router.get(
     "/editor-protected",
-    summary="編集者権限保護",
-    description="編集者権限が必要なAPIです。",
+    summary="Editor Protected",
+    description="API that requires editor permissions.",
 )
 def editor_protected_route(user=Depends(require_roles(UserRole.EDITOR))):
     # If we received a JSONResponse from require_roles, just return it
@@ -156,8 +156,8 @@ def editor_protected_route(user=Depends(require_roles(UserRole.EDITOR))):
 
 @router.get(
     "/public",
-    summary="公開API",
-    description="公開APIです。",
+    summary="Public API",
+    description="Public API.",
 )
 @public
 def public_route():

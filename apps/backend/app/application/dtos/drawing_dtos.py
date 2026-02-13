@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 class ApplicationDrawingCreateRequestDto(BaseModel):
     """Request DTO for creating a drawing"""
     name: str = field_str("The name of the drawing", "1st Floor Plan", ...)
-    extractedType: Optional[str] = field_str("Type extracted from processing (Japanese)", "建築")
+    extractedType: Optional[str] = field_str("Type extracted from processing", "Architecture")
     file: Optional[str] = field_str("File name", "F002.pdf")
     uploadedFileId: Optional[str] = field_uuid("uploaded file")
     page: Optional[int] = Field(None, description="Page number in the PDF file", example=1)
@@ -25,7 +25,7 @@ class ApplicationDrawingCreateRequestDto(BaseModel):
 class ApplicationDrawingUpdateRequestDto(BaseModel):
     """Request DTO for updating a drawing"""
     name: Optional[str] = field_str("The name of the drawing", "1st Floor Plan")
-    extractedType: Optional[str] = field_str("Type extracted from processing (Japanese)", "建築")
+    extractedType: Optional[str] = field_str("Type extracted from processing", "Architecture")
     file: Optional[str] = field_str("File name", "F002.pdf")
     uploadedFileId: Optional[str] = field_uuid("uploaded file")
     page: Optional[int] = Field(None, description="Page number in the PDF file", example=1)

@@ -1,9 +1,9 @@
 {
   "id": "00000003",
-  "name": "機械設備詳細図",
+  "name": "Mechanical Equipment Detail Drawing",
   "file": "F004.pdf",
   "uploaded_file_id": "abc123de-4567-8901-2345-6789abcdef01",
   "page": 1,
-  "extracted_type": "機械設備図",
+  "extracted_type": "Mechanical Equipment Drawing",
   "uploaded_drawing_type": "mechanical"
 }

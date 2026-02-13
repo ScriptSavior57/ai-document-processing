@@ -141,7 +141,7 @@ def upload_figures_to_s3():
                     json.dump({
                         "id": "TEST001",
                         "name": "Test Figure",
-                        "extracted_type": "凡例",
+                        "extracted_type": "Legend",
                         "uploaded_drawing_type": "drawing",
                         "column_with_code": "Col1",
                         "columns": ["Col1", "Col2"],

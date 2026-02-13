@@ -1,8 +1,8 @@
 export type SiteConfig = typeof siteConfig;
 
 export const siteConfig = {
-  name: "AI図面解析",
-  description: "AI図面解析",
+  name: "AI Drawing Analysis",
+  description: "AI Drawing Analysis",
   navItems: [
     {
       label: "Jobs",

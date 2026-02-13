@@ -7,17 +7,17 @@ from app.domain.interfaces.pdf.pdf_storage import IPDFStorage
 
 
 class AzurePDFStorageImpl(IPDFStorage):
-    """Azure Blob StorageによるPDFストレージの実装"""
+    """Implementation of PDF storage using Azure Blob Storage"""
 
     def __init__(
         self, connection_string: str | None = None, container_name: str | None = None
     ):
         """
-        Azure Blob Storageクライアントの初期化
+        Initialize Azure Blob Storage client
 
         Args:
-            connection_string (str | None): 接続文字列。Noneの場合は環境変数から読み込み
-            container_name (str | None): コンテナ名。Noneの場合は環境変数から読み込み
+            connection_string (str | None): Connection string. If None, read from environment variables
+            container_name (str | None): Container name. If None, read from environment variables
         """
         settings = get_config().storage
         self.client = BlobServiceClient.from_connection_string(
@@ -29,13 +29,13 @@ class AzurePDFStorageImpl(IPDFStorage):
 
     def get_pdf_stream(self, blob_name: str) -> BytesIO:
         """
-        Blobをメモリストリームとして取得
+        Get blob as memory stream
 
         Args:
-            blob_name (str): Blob名
+            blob_name (str): Blob name
 
         Returns:
-            BytesIO: PDFのメモリストリーム
+            BytesIO: PDF memory stream
         """
         blob_client = self.container.get_blob_client(blob_name)
         download_stream = blob_client.download_blob()
@@ -43,26 +43,26 @@ class AzurePDFStorageImpl(IPDFStorage):
 
     def get_pdf_bytes(self, blob_name: str) -> bytes:
         """
-        Blobをbytes形式で取得
+        Get blob as bytes
 
         Args:
-            blob_name (str): Blob名
+            blob_name (str): Blob name
 
         Returns:
-            bytes: PDFのバイトデータ
+            bytes: PDF byte data
         """
         blob_client = self.container.get_blob_client(blob_name)
         return blob_client.download_blob().readall()
 
     def list_blobs(self, prefix: str = "") -> list[str]:
         """
-        Blob一覧を取得
+        Get list of blobs
 
         Args:
-            prefix (str): 検索プレフィックス
+            prefix (str): Search prefix
 
         Returns:
-            list[str]: Blob名のリスト
+            list[str]: List of blob names
         """
         return [
             blob.name for blob in self.container.list_blobs(name_starts_with=prefix)
@@ -70,21 +70,21 @@ class AzurePDFStorageImpl(IPDFStorage):
 
     def upload_pdf(self, blob_name: str, pdf_bytes: bytes) -> None:
         """
-        PDFをAzure Blob Storageにアップロード
+        Upload PDF to Azure Blob Storage
         Args:
-            blob_name (str): アップロードするBlobの名前
-            pdf_bytes (bytes): アップロードするPDFのバイトデータ
+            blob_name (str): Name of blob to upload
+            pdf_bytes (bytes): PDF byte data to upload
         """
         blob_client = self.container.get_blob_client(blob_name)
         blob_client.upload_blob(pdf_bytes, overwrite=True)
 
     def exists(self, blob_name: str) -> bool:
         """
-        指定されたBlobが存在するかを確認
+        Check if specified blob exists
         Args:
-            blob_name (str): 確認するBlobの名前
+            blob_name (str): Name of blob to check
         Returns:
-            bool: 存在する場合はTrue、それ以外はFalse
+            bool: True if exists, False otherwise
         """
         blob_client = self.container.get_blob_client(blob_name)
         return blob_client.exists()

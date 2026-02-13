@@ -69,7 +69,7 @@ export default function EquipmentsByRoomTable(
         );
       },
     },
-    // TODO: 境界ボックスカラムは削除 - 将来的に必要な場合は以下のコメントアウトを解除
+    // TODO: Bounding box column removed - uncomment below if needed in the future
     // {
     //   key: "bbox",
     //   label: tCommon("bbox"),

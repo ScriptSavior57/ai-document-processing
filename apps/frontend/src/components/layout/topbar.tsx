@@ -70,7 +70,7 @@ export function Topbar() {
           <Link className="flex items-center gap-3 no-underline" href="/jobs">
             <div className="w-8 h-8 flex items-center justify-center">
               <Image
-                alt="AI図面解析 Logo"
+                alt="AI Drawing Analysis Logo"
                 className="w-8 h-8"
                 height={32}
                 src="/images/logo.png"
@@ -78,7 +78,7 @@ export function Topbar() {
               />
             </div>
             <span className="text-lg font-medium text-[#1E80CC]">
-              AI図面解析
+              AI Drawing Analysis
             </span>
           </Link>
         </NavbarBrand>

@@ -1,4 +1,4 @@
-"""仮実装用"""
+"""Temporary implementation"""
 
 from io import BytesIO
 from typing import Dict

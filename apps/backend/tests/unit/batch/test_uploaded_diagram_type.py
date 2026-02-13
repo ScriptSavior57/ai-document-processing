@@ -13,11 +13,11 @@ import importlib.util  # noqa: E402
 
 
 def test_uploaded_drawing_type_validation():
-    """uploaded_drawing_typeの有効値バリデーションテスト"""
+    """Test validation of valid uploaded_drawing_type values"""
     valid_types = ["design", "structure", "electrical", "mechanical", "other"]
     
     for drawing_type in valid_types:
-        # 有効な値はすべて受け入れられるべき
+        # All valid values should be accepted
         assert drawing_type in valid_types
         assert isinstance(drawing_type, str)
         assert len(drawing_type) > 0
@@ -26,14 +26,14 @@ def test_uploaded_drawing_type_validation():
 
 
 def test_uploaded_drawing_type_invalid_values():
-    """uploaded_drawing_typeの無効値テスト"""
+    """Test invalid uploaded_drawing_type values"""
     invalid_types = [
         "invalid_type",
-        "DESIGN",  # 大文字は無効（小文字が正しい）
-        "",  # 空文字
+        "DESIGN",  # Uppercase is invalid (lowercase is correct)
+        "",  # Empty string
         None,
-        123,  # 数値
-        "建築",  # 日本語（変換前）
+        123,  # Number
+        "Architecture",  # Legacy value (should be converted)
     ]
     
     valid_types = ["design", "structure", "electrical", "mechanical", "other"]
@@ -47,66 +47,66 @@ def test_uploaded_drawing_type_invalid_values():
     print("test_uploaded_drawing_type_invalid_values PASSED")
 
 
-def test_japanese_to_english_conversion():
-    """日本語extracted_type → 英語uploaded_drawing_type変換テスト"""
-    # batch/drawing/scriptB.pyの実装をテスト
+def test_legacy_to_english_conversion():
+    """Test conversion from legacy extracted_type to English uploaded_drawing_type"""
+    # Test implementation in batch/drawing/scriptB.py
     drawing_scriptb_path = os.path.join(backend_dir, 'batch', 'drawing', 'scriptB.py')
     spec = importlib.util.spec_from_file_location("drawing_scriptb", drawing_scriptb_path)
     drawing_module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(drawing_module)
     
-    # 変換関数をテスト
+    # Test conversion function
     map_function = drawing_module.map_japanese_drawing_type_to_english
     
-    # 日本語 → 英語変換のテストケース（実際のDRAWING_TYPE_JA_TO_ENに基づく）
+    # Legacy → English conversion test cases (based on actual DRAWING_TYPE_LEGACY_MAPPINGS)
     conversion_cases = {
-        # 正式名称
-        "意匠図": "design",
-        "構造図": "structure",
-        "電気設備図": "electrical",
-        "機械設備図": "mechanical",
-        "その他": "other",
+        # Formal names
+        "Design Drawing": "design",
+        "Structural Drawing": "structure",
+        "Electrical Equipment Drawing": "electrical",
+        "Mechanical Equipment Drawing": "mechanical",
+        "Other": "other",
         # Legacy mappings for backward compatibility
-        "建築": "design",
-        "電気": "electrical",
-        "機械": "mechanical",
-        "設備": "mechanical",
-        "構造": "structure",
-        # フォールバック
-        "": "other",  # 空文字はotherにフォールバック
-        "不明": "other",  # 不明な値はotherにフォールバック
+        "Architecture": "design",
+        "Electrical": "electrical",
+        "Mechanical": "mechanical",
+        "Equipment": "mechanical",
+        "Structure": "structure",
+        # Fallback
+        "": "other",  # Empty string falls back to other
+        "Unknown": "other",  # Unknown values fall back to other
     }
     
-    for japanese_type, expected_english in conversion_cases.items():
-        result = map_function(japanese_type)
-        assert result == expected_english, f"Expected {expected_english} for {japanese_type}, got {result}"
+    for legacy_type, expected_english in conversion_cases.items():
+        result = map_function(legacy_type)
+        assert result == expected_english, f"Expected {expected_english} for {legacy_type}, got {result}"
     
     print("test_japanese_to_english_conversion PASSED")
 
 
 def test_drawing_processing_with_uploaded_drawing_type():
-    """drawing処理でuploaded_drawing_typeが適切に処理されるかテスト"""
-    # batch/drawing/scriptB.pyの処理をテスト
+    """Test that uploaded_drawing_type is properly processed in drawing processing"""
+    # Test processing in batch/drawing/scriptB.py
     drawing_scriptb_path = os.path.join(backend_dir, 'batch', 'drawing', 'scriptB.py')
     spec = importlib.util.spec_from_file_location("drawing_scriptb", drawing_scriptb_path)
     drawing_module = importlib.util.module_from_spec(spec)
     
-    # DBSessionをモック化
+    # Mock DBSession
     original_dbsession = getattr(drawing_module, 'DBSession', None)
     mock_session = MagicMock()
     mock_db_session_factory = MagicMock(return_value=mock_session)
     
-    # 既存レコードなしをシミュレート
+    # Simulate no existing records
     mock_session.execute.return_value.first.return_value = None
     
     try:
         spec.loader.exec_module(drawing_module)
         
-        # DBSessionが存在する場合のみモック化
+        # Mock only if DBSession exists
         if hasattr(drawing_module, 'DBSession'):
             drawing_module.DBSession = mock_db_session_factory
         
-        # テストデータ：uploaded_drawing_type付きの図面データ
+        # Test data: drawing data with uploaded_drawing_type
         test_drawings = [
             {
                 "id": "test-drawing-1",
@@ -114,8 +114,8 @@ def test_drawing_processing_with_uploaded_drawing_type():
                 "file": "test.pdf",
                 "uploaded_file_id": "test-file-id",
                 "page": 1,
-                "extracted_type": "建築",
-                "uploaded_drawing_type": "design"  # 既に英語
+                "extracted_type": "Architecture",
+                "uploaded_drawing_type": "design"  # Already in English
             },
             {
                 "id": "test-drawing-2", 
@@ -123,44 +123,44 @@ def test_drawing_processing_with_uploaded_drawing_type():
                 "file": "test2.pdf",
                 "uploaded_file_id": "test-file-id-2",
                 "page": 1,
-                "extracted_type": "構造",
-                # uploaded_drawing_typeなし → extracted_typeから変換されるべき
+                "extracted_type": "Structure",
+                # No uploaded_drawing_type → should be converted from extracted_type
             }
         ]
         
-        # 処理を実行（DBSessionが存在する場合のみ）
+        # Execute processing (only if DBSession exists)
         if hasattr(drawing_module, 'migrate_drawings_to_db'):
             migrate_function = drawing_module.migrate_drawings_to_db
             migrate_function("test-project-id", test_drawings)
             
-            # DBへの挿入が呼ばれたことを確認
+            # Verify DB insertion was called
             assert mock_session.execute.called
             assert mock_session.commit.called
         
         print("test_drawing_processing_with_uploaded_drawing_type PASSED")
         
     finally:
-        # 元のDBSessionを復元（存在していた場合のみ）
+        # Restore original DBSession (if it existed)
         if original_dbsession is not None and hasattr(drawing_module, 'DBSession'):
             drawing_module.DBSession = original_dbsession
 
 
 def test_uploaded_drawing_type_in_batch_fixtures():
-    """テストfixtureでuploaded_drawing_typeが適切に設定されているかテスト"""
-    # test_helpers.pyのサンプルデータをテスト
+    """Test that uploaded_drawing_type is properly set in test fixtures"""
+    # Test sample data in test_helpers.py
     test_helpers_path = os.path.join(backend_dir, 'tests', 'unit', 'test_helpers.py')
     spec = importlib.util.spec_from_file_location("test_helpers", test_helpers_path)
     helpers_module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(helpers_module)
     
-    # サンプル関係データを作成
+    # Create sample relation data
     sample_relation = helpers_module.create_sample_relation()
     
-    # uploaded_drawing_type関連の処理があることを確認
-    # （現在のtest_helpersには直接ないが、将来追加される想定）
+    # Verify uploaded_drawing_type related processing exists
+    # (Currently not directly in test_helpers but expected to be added in the future)
     valid_types = ["design", "structure", "electrical", "mechanical", "other"]
     
-    # 仮想的なentityデータにuploaded_drawing_typeを追加
+    # Add uploaded_drawing_type to virtual entity data
     sample_entity = {
         "id": "test-entity",
         "name": "Test Entity", 
@@ -172,11 +172,11 @@ def test_uploaded_drawing_type_in_batch_fixtures():
 
 
 def test_uploaded_drawing_type_enum_values_consistency():
-    """仕様書のenum値とコード実装の一貫性テスト"""
-    # Batch5仕様書に定義された値
+    """Test consistency between specification enum values and code implementation"""
+    # Values defined in Batch5 specification
     spec_values = ["design", "structure", "electrical", "mechanical", "other"]
     
-    # 日本語マッピングの出力値を確認
+    # Verify output values of legacy mapping
     drawing_scriptb_path = os.path.join(backend_dir, 'batch', 'drawing', 'scriptB.py')
     spec = importlib.util.spec_from_file_location("drawing_scriptb", drawing_scriptb_path)
     drawing_module = importlib.util.module_from_spec(spec)
@@ -184,12 +184,12 @@ def test_uploaded_drawing_type_enum_values_consistency():
     
     map_function = drawing_module.map_japanese_drawing_type_to_english
     
-    # 各日本語タイプの変換結果が仕様値に含まれることを確認
-    japanese_inputs = ["建築", "構造", "電気", "機械", "その他"]
+    # Verify conversion results for each legacy type are included in spec values
+    legacy_inputs = ["Architecture", "Structure", "Electrical", "Mechanical", "Other"]
     
-    for jp_type in japanese_inputs:
-        result = map_function(jp_type)
-        assert result in spec_values, f"Converted value '{result}' from '{jp_type}' not in spec values {spec_values}"
+    for legacy_type in legacy_inputs:
+        result = map_function(legacy_type)
+        assert result in spec_values, f"Converted value '{result}' from '{legacy_type}' not in spec values {spec_values}"
     
     print("test_uploaded_drawing_type_enum_values_consistency PASSED")
 
@@ -197,7 +197,7 @@ def test_uploaded_drawing_type_enum_values_consistency():
 if __name__ == "__main__":
     test_uploaded_drawing_type_validation()
     test_uploaded_drawing_type_invalid_values()
-    test_japanese_to_english_conversion()
+    test_legacy_to_english_conversion()
     test_drawing_processing_with_uploaded_drawing_type()
     test_uploaded_drawing_type_in_batch_fixtures()
     test_uploaded_drawing_type_enum_values_consistency()

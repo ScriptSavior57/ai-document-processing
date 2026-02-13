@@ -114,7 +114,7 @@ export default function DrawingsByRoomTable(props: DrawingsByRoomTableProps) {
         return <span className="text-text-disabled text-xs">N/A</span>;
       },
     },
-    // TODO: サムネイルカラムは削除 - 将来的に必要な場合は以下のコメントアウトを解除
+    // TODO: Thumbnail column removed - uncomment below if needed in the future
     // {
     //   key: "thumbnail",
     //   label: tCommon("thumbnail"),

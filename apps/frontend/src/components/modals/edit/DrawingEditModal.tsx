@@ -22,37 +22,37 @@ interface DrawingEditModalProps {
   drawing: DrawingResponseType | null;
 }
 
-// Available drawing types using Japanese values for extractedType
+// Available drawing types using English values for extractedType
 const AVAILABLE_DRAWING_TYPES = [
   {
-    key: "建築",
-    value: "建築",
-    label: "建築",
+    key: "Architecture",
+    value: "Architecture",
+    label: "Architecture",
   },
   {
-    key: "意匠図",
-    value: "意匠図",
-    label: "意匠図",
+    key: "Design Drawing",
+    value: "Design Drawing",
+    label: "Design Drawing",
   },
   {
-    key: "構造図",
-    value: "構造図",
-    label: "構造図",
+    key: "Structural Drawing",
+    value: "Structural Drawing",
+    label: "Structural Drawing",
   },
   {
-    key: "電気設備図",
-    value: "電気設備図",
-    label: "電気設備図",
+    key: "Electrical Equipment Drawing",
+    value: "Electrical Equipment Drawing",
+    label: "Electrical Equipment Drawing",
   },
   {
-    key: "機械設備図",
-    value: "機械設備図",
-    label: "機械設備図",
+    key: "Mechanical Equipment Drawing",
+    value: "Mechanical Equipment Drawing",
+    label: "Mechanical Equipment Drawing",
   },
   {
-    key: "その他",
-    value: "その他",
-    label: "その他",
+    key: "Other",
+    value: "Other",
+    label: "Other",
   },
 ];
 
@@ -67,22 +67,22 @@ export default function DrawingEditModal({
 
   const [isLoading, setIsLoading] = useState(false);
   const [name, setName] = useState("");
-  const [type, setType] = useState<string>("その他");
+  const [type, setType] = useState<string>("Other");
 
   useEffect(() => {
     if (drawing && isOpen) {
       setName(drawing.name || "");
-      setType(drawing.extractedType || "その他");
+      setType(drawing.extractedType || "Other");
     }
   }, [drawing, isOpen]);
 
   const resetForm = () => {
     if (drawing) {
       setName(drawing.name || "");
-      setType(drawing.extractedType || "その他");
+      setType(drawing.extractedType || "Other");
     } else {
       setName("");
-      setType("その他");
+      setType("Other");
     }
   };
 

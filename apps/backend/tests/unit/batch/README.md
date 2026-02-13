@@ -1,36 +1,36 @@
-# 📋 Batch Unit Test 作成ガイド
+# 📋 Batch Unit Test Creation Guide
 
 ---
 
-## 🎯 基本前提
+## 🎯 Basic Prerequisites
 
-### 📂 **テスト対象構造**
+### 📂 **Test Target Structure**
 ```
 batch/
-├── __init__.py                 # モジュール明示インポート
-├── batch_config.py            # 設定管理
-├── drawing/scriptB.py         # Drawing処理
-├── drawing_floor/scriptB.py   # Drawing-Floor関係処理  
-├── drawing_room/scriptB.py    # Drawing-Room関係処理
-├── element_room/scriptB.py    # Element-Room関係処理
-├── floor_room/scriptB.py      # Floor-Room関係処理
-├── job.py                     # メインジョブ
+├── __init__.py                 # Module explicit import
+├── batch_config.py            # Configuration management
+├── drawing/scriptB.py         # Drawing processing
+├── drawing_floor/scriptB.py   # Drawing-Floor relation processing  
+├── drawing_room/scriptB.py    # Drawing-Room relation processing
+├── element_room/scriptB.py    # Element-Room relation processing
+├── floor_room/scriptB.py      # Floor-Room relation processing
+├── job.py                     # Main job
 └── utils/
-    ├── __init__.py           # 関数re-export
-    └── bbox_utils.py         # UUID・座標ユーティリティ
+    ├── __init__.py           # Function re-export
+    └── bbox_utils.py         # UUID and coordinate utilities
 ```
 
-### 🧪 **テストファイル命名規則**
-- `test_{対象ファイル名}.py` 
-- 例: `scriptB.py` → `test_{モジュール名}_scriptB.py`
+### 🧪 **Test File Naming Convention**
+- `test_{target_file_name}.py` 
+- Example: `scriptB.py` → `test_{module_name}_scriptB.py`
 
 ---
 
-## 🚨 必須の前提設定
+## 🚨 Required Prerequisites
 
-### 1. **sys.path操作（最重要）**
+### 1. **sys.path Manipulation (Most Important)**
 ```python
-# 全テストファイルの冒頭必須
+# Required at the beginning of all test files
 import os
 import sys
 from pathlib import Path
@@ -39,25 +39,25 @@ from pathlib import Path
 backend_dir = str(Path(__file__).parent.parent.parent.parent)
 sys.path.insert(0, backend_dir)
 
-# E402エラー回避: sys.path後のインポートは意図的
+# E402 error avoidance: imports after sys.path are intentional
 import importlib.util  # noqa: E402
 ```
 
-### 2. **batch_config モック化（必須）**
+### 2. **batch_config Mocking (Required)**
 ```python
-# conftest.py で必須設定
+# Required setting in conftest.py
 sys.modules['batch_config'] = MagicMock()
 sys.modules['batch_config'].config = MagicMock(
     AWS_REGION='us-east-1',
     S3_BUCKET='test-bucket', 
     SQS_QUEUE_URL='https://sqs.us-east-1.amazonaws.com/123456789/test-queue',
     DYNAMODB_TABLE='test-table',
-    db_url='sqlite:///test.db'  # SQLAlchemy用の有効なDB URL
+    db_url='sqlite:///test.db'  # Valid DB URL for SQLAlchemy
 )
 ```
 
-### 3. **モジュール認識用 __init__.py（必須）**
-各サブディレクトリに空の `__init__.py` が必要:
+### 3. **Module Recognition __init__.py (Required)**
+Empty `__init__.py` files are required in each subdirectory:
 - `batch/drawing_floor/__init__.py`
 - `batch/drawing_room/__init__.py` 
 - `batch/element_room/__init__.py`
@@ -65,92 +65,92 @@ sys.modules['batch_config'].config = MagicMock(
 
 ---
 
-## ⚠️ 主要な罠と回避法
+## ⚠️ Major Pitfalls and Solutions
 
-### 🔥 **罠1: DBSessionアクセスエラー**
-**症状**: `AttributeError: module has no attribute 'DBSession'`
+### 🔥 **Pitfall 1: DBSession Access Error**
+**Symptom**: `AttributeError: module has no attribute 'DBSession'`
 
-**原因**: モジュールロード順序、DBSessionが動的に作成される
+**Cause**: Module load order, DBSession is created dynamically
 
-**回避法**:
+**Solution**:
 ```python
-# ❌ 危険: 直接アクセス
+# ❌ Dangerous: Direct access
 original_dbsession = drawing_module.DBSession
 
-# ✅ 安全: 存在確認してからアクセス
+# ✅ Safe: Check existence before accessing
 original_dbsession = getattr(drawing_module, 'DBSession', None)
 if hasattr(drawing_module, 'DBSession'):
     drawing_module.DBSession = mock_db_session_factory
 ```
 
-### 🔥 **罠2: @patchデコレータ失敗**
-**症状**: `@patch('batch.module.function')` が効かない
+### 🔥 **Pitfall 2: @patch Decorator Failure**
+**Symptom**: `@patch('batch.module.function')` doesn't work
 
-**原因**: CI環境でのモジュール解決問題
+**Cause**: Module resolution issues in CI environment
 
-**回避法**:
+**Solution**:
 ```python
-# ❌ 危険: デコレータ使用
+# ❌ Dangerous: Using decorator
 @patch('batch.drawing.scriptB.DBSession')
 
-# ✅ 安全: 直接モック化
+# ✅ Safe: Direct mocking
 module.DBSession = mock_object
 try:
-    # テスト実行
+    # Test execution
 finally:
-    module.DBSession = original_object  # 復元
+    module.DBSession = original_object  # Restore
 ```
 
-### 🔥 **罠3: E402エラー（import順序）**
-**症状**: `E402 module level import not at top of file`
+### 🔥 **Pitfall 3: E402 Error (import order)**
+**Symptom**: `E402 module level import not at top of file`
 
-**原因**: sys.path操作後のインポートをruffが警告
+**Cause**: ruff warns about imports after sys.path manipulation
 
-**回避法**:
+**Solution**:
 ```python
-# sys.path操作後のインポートには必須
+# Required for imports after sys.path manipulation
 import importlib.util  # noqa: E402
 
-# 理由コメント推奨
+# Reason comment recommended
 # This import must be AFTER sys.path manipulation to ensure 
 # the correct module resolution in CI environment
 ```
 
-### 🔥 **罠4: 動的インポートでのモジュール認識失敗**
-**症状**: `ModuleNotFoundError` が動的インポート時に発生
+### 🔥 **Pitfall 4: Module Recognition Failure in Dynamic Import**
+**Symptom**: `ModuleNotFoundError` occurs during dynamic import
 
-**原因**: importlib.utilで読み込んだモジュール内で相対インポートが失敗
+**Cause**: Relative imports fail in modules loaded with importlib.util
 
-**回避法**:
+**Solution**:
 ```python
-# ✅ モジュールロード後に存在確認
+# ✅ Check existence after module load
 spec.loader.exec_module(drawing_module)
 
-# 関数存在確認してから実行
+# Check function existence before execution
 if hasattr(drawing_module, 'migrate_drawings_to_db'):
     migrate_function = drawing_module.migrate_drawings_to_db
     migrate_function(test_data)
 ```
 
-### 🔥 **罠5: SQLAlchemyエラー**
-**症状**: `ValueError: not enough values to unpack (expected 3, got 0)`
+### 🔥 **Pitfall 5: SQLAlchemy Error**
+**Symptom**: `ValueError: not enough values to unpack (expected 3, got 0)`
 
-**原因**: `config.db_url`がMagicMockで無効なURL
+**Cause**: `config.db_url` is MagicMock with invalid URL
 
-**回避法**:
+**Solution**:
 ```python
-# ❌ 危険: MagicMockのまま
+# ❌ Dangerous: Keep as MagicMock
 config.db_url = MagicMock()
 
-# ✅ 安全: 有効なSQL URL文字列  
+# ✅ Safe: Valid SQL URL string  
 config.db_url = 'sqlite:///test.db'
 ```
 
 ---
 
-## 🛠️ 推奨テンプレート
+## 🛠️ Recommended Template
 
-### **基本テストファイル構造**
+### **Basic Test File Structure**
 ```python
 import os
 import sys
@@ -167,30 +167,30 @@ import importlib.util  # noqa: E402
 
 
 def test_basic_functionality():
-    """基本機能テスト"""
-    # テスト対象スクリプトの動的インポート
+    """Basic functionality test"""
+    # Dynamic import of target script
     script_path = os.path.join(backend_dir, 'batch', 'target_module', 'scriptB.py')
     spec = importlib.util.spec_from_file_location("target_module", script_path)
     target_module = importlib.util.module_from_spec(spec)
     
-    # 必要なモック設定
+    # Required mock setup
     original_dbsession = getattr(target_module, 'DBSession', None)
     mock_session = MagicMock()
     
     try:
         spec.loader.exec_module(target_module)
         
-        # DBSessionが存在する場合のみモック化
+        # Mock only if DBSession exists
         if hasattr(target_module, 'DBSession'):
             target_module.DBSession = MagicMock(return_value=mock_session)
         
-        # テスト実行
+        # Test execution
         if hasattr(target_module, 'target_function'):
             result = target_module.target_function(test_data)
             assert result is not None
             
     finally:
-        # 必要に応じて復元
+        # Restore as needed
         if original_dbsession is not None and hasattr(target_module, 'DBSession'):
             target_module.DBSession = original_dbsession
 
@@ -202,9 +202,9 @@ if __name__ == "__main__":
 
 ---
 
-## 🚀 CI環境での実行
+## 🚀 Execution in CI Environment
 
-### **batch5-ci.yml での設定**
+### **Settings in batch5-ci.yml**
 ```yaml
 env:
   POETRY_VIRTUALENVS_CREATE: false
@@ -219,46 +219,46 @@ steps:
       poetry run pytest tests/unit/batch/ -v --cov=batch --cov-report=term-missing
 ```
 
-### **期待される結果**
-- **テスト収集**: 20個以上
-- **PASSED率**: 95%以上
-- **カバレッジ**: 15%以上
+### **Expected Results**
+- **Test Collection**: 20 or more
+- **PASSED Rate**: 95% or higher
+- **Coverage**: 15% or higher
 
 ---
 
-## 📊 トラブルシューティング
+## 📊 Troubleshooting
 
-### **よくあるエラーと解決法**
+### **Common Errors and Solutions**
 
-| エラー | 原因 | 解決法 |
+| Error | Cause | Solution |
 |--------|------|--------|
-| `ModuleNotFoundError: batch_config` | モック化不足 | conftest.pyでモック追加 |
-| `AttributeError: no attribute 'DBSession'` | 直接アクセス | getattr()で安全アクセス |
-| `E402 import not at top` | import順序 | `# noqa: E402`追加 |
-| `ValueError: not enough values` | 無効なdb_url | 有効なSQL URL文字列設定 |
-| `@patch decorator failed` | CI環境問題 | 直接モック化に変更 |
+| `ModuleNotFoundError: batch_config` | Insufficient mocking | Add mock in conftest.py |
+| `AttributeError: no attribute 'DBSession'` | Direct access | Use getattr() for safe access |
+| `E402 import not at top` | Import order | Add `# noqa: E402` |
+| `ValueError: not enough values` | Invalid db_url | Set valid SQL URL string |
+| `@patch decorator failed` | CI environment issue | Change to direct mocking |
 
 ---
 
-## 💡 追加Tips
+## 💡 Additional Tips
 
-### **効率的なテスト作成**
-1. **既存テストを参考**: `test_bbox_utils.py` が最もシンプル
-2. **段階的実装**: 基本テスト → モック → 統合の順
-3. **CI-firstアプローチ**: ローカルテストより CI環境での動作を重視
+### **Efficient Test Creation**
+1. **Reference existing tests**: `test_bbox_utils.py` is the simplest
+2. **Progressive implementation**: Basic test → Mock → Integration order
+3. **CI-first approach**: Prioritize CI environment behavior over local tests
 
-### **デバッグ方法**
+### **Debugging Methods**
 ```python
-# デバッグ用ログ出力
+# Debug log output
 print(f"Module attributes: {dir(target_module)}")
 print(f"DBSession exists: {hasattr(target_module, 'DBSession')}")
 ```
 
-### **カバレッジ向上**
-- 正常系・異常系の両方をテスト
-- エラーハンドリング部分も必ずテスト
-- モック化したオブジェクトの呼び出し確認
+### **Coverage Improvement**
+- Test both normal and error cases
+- Always test error handling parts
+- Verify calls to mocked objects
 
 ---
 
-**困った時は過去のエラー解決パターンを参考に！** 🔧 
+**When stuck, refer to past error resolution patterns!** 🔧 

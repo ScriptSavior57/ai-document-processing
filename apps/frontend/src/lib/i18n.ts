@@ -81,8 +81,8 @@ i18n
     // Resources
     resources,
 
-    // Default to Japanese instead of English
-    fallbackLng: "ja",
+    // Default to English
+    fallbackLng: "en",
 
     // Available languages
     supportedLngs: ["en", "ja"],
@@ -132,8 +132,8 @@ i18n
           return "en";
         }
 
-        // Default to Japanese for unsupported languages
-        return "ja";
+        // Default to English for unsupported languages
+        return "en";
       },
     },
 

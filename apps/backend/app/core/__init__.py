@@ -13,16 +13,16 @@ Summary:
 - Restructure code and enhance existing configurations for better maintainability.
 - Emphasize dependency injection and documentation for clarity.
 
-1. **型安全性**
-    - Pydanticを活用した設定値の型チェック
-    - IDEによるコード補完サポート
-2. **テスタビリティ**
-    - 依存性注入による設定のモック化が容易
-    - 環境別テストの実施が容易
-3. **パフォーマンス**
-    - `@lru_cache`によるメモリ効率の最適化
-    - 設定読み込みの最小化
-4. **保守性**
-    - 設定変更の影響範囲が追跡可能
-    - 環境別の設定差分が明確
+1. **Type Safety**
+    - Type checking of configuration values using Pydantic
+    - IDE code completion support
+2. **Testability**
+    - Easy mocking of configuration through dependency injection
+    - Easy execution of environment-specific tests
+3. **Performance**
+    - Memory efficiency optimization with `@lru_cache`
+    - Minimize configuration loading
+4. **Maintainability**
+    - Trackable impact scope of configuration changes
+    - Clear differences in environment-specific configurations
 """

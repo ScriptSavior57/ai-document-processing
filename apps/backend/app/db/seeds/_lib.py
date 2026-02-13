@@ -4,7 +4,7 @@ pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 
 def get_password_hash(plain_password: str) -> str:
-    """平文パスワードを安全にハッシュ化して返す"""
+    """Safely hash a plain text password and return it"""
     return pwd_context.hash(plain_password)
 
 

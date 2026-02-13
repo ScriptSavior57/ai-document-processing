@@ -578,8 +578,8 @@ def import_structured_data_from_s3(project_id: str, generation_id: str) -> bool:
 
         imported_count = 0
 
-        # 📊 ファイル検出数の事前カウント (with pagination)
-        logger.info("🔍 === S3ファイル検出フェーズ開始 ===")
+        # 📊 Pre-count file detection (with pagination)
+        logger.info("🔍 === S3 File Detection Phase Started ===")
         extracted_objects = get_all_s3_objects(s3_client, bucket_name, extracted_prefix)
         logger.info(f"Found {len(extracted_objects)} total objects in extracted prefix")
 
@@ -603,15 +603,15 @@ def import_structured_data_from_s3(project_id: str, generation_id: str) -> bool:
                 else:
                     file_counts['others'] += 1
 
-        logger.info("📊 S3検出ファイル数サマリー:")
+        logger.info("📊 S3 Detected File Count Summary:")
         logger.info(f"📊   drawings: {file_counts['drawings']}")
         logger.info(f"📐   table_figures: {file_counts['table_figures']}")
         logger.info(f"🏢   floors: {file_counts['floors']}")
         logger.info(f"🏠   rooms: {file_counts['rooms']}")
         logger.info(f"🔧   elements: {file_counts['elements']}")
         logger.info(f"❓   others: {file_counts['others']}")
-        logger.info(f"📊 合計JSONファイル: {sum(file_counts.values())}")
-        logger.info("🔍 === ファイル処理フェーズ開始 ===")
+        logger.info(f"📊 Total JSON Files: {sum(file_counts.values())}")
+        logger.info("🔍 === File Processing Phase Started ===")
 
         # Import extracted data (drawings, table_figures, floors, rooms, elements) - with pagination
         logger.info("Processing extracted data files...")

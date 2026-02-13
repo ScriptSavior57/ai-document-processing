@@ -35,7 +35,7 @@ class ExecutionStatusResponse(BaseModel):
 # Step Functions client instance
 step_function_client = StepFunctionClient()
 
-# State machine ARN/nameの取得
+# Get state machine ARN/name
 STATE_MACHINE_NAME = os.getenv("STEP_FUNCTION_NAME", "file-processing-pipeline")
 
 @router.post("/start-execution", response_model=StartExecutionResponse)
@@ -47,10 +47,10 @@ async def start_execution(
     Start a new Step Functions execution for file processing pipeline
     """
     try:
-        # 実行名を生成（ユニーク性のため）
+        # Generate execution name (for uniqueness)
         execution_name = f"{request.job_id}-{request.generation_id}-{datetime.now().strftime('%Y%m%d%H%M%S%f')}"
 
-        # 入力データの準備
+        # Prepare input data
         input_data = {
             "job_id": request.job_id,
             "generation_id": request.generation_id,
@@ -60,7 +60,7 @@ async def start_execution(
 
         logger.info(f"Starting Step Functions execution for job: {request.job_id}, generation: {request.generation_id}")
 
-        # Step Functions実行
+        # Execute Step Functions
         response = step_function_client.start_execution(
             state_machine_arn=STATE_MACHINE_NAME,
             input_data=input_data,
@@ -88,7 +88,7 @@ async def get_execution_status(
     try:
         logger.info(f"Getting execution status for: {execution_arn}")
 
-        # 実行状態を取得
+        # Get execution status
         response = step_function_client.describe_execution(execution_arn=execution_arn)
 
         return ExecutionStatusResponse(
@@ -115,7 +115,7 @@ async def stop_execution(
     try:
         logger.info(f"Stopping execution: {execution_arn}")
 
-        # 実行を停止
+        # Stop execution
         response = step_function_client.stop_execution(
             execution_arn=execution_arn,
             error="UserCancelled",

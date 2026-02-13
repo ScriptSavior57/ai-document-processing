@@ -10,7 +10,7 @@ class DomainDrawingCreateModel(BaseModel):
     file: Optional[str] = None  # File name (e.g., "F002.pdf")
     uploaded_file_id: Optional[str] = None  # Foreign key to files table
     page: Optional[int] = None
-    extracted_type: Optional[str] = None  # Type extracted from processing (e.g., "建築")
+    extracted_type: Optional[str] = None  # Type extracted from processing (e.g., "Architecture")
     uploaded_drawing_type: Optional[str] = None  # English type (e.g., "design", "structure")
     job_id: Optional[str] = None  # Job foreign key
 
@@ -20,7 +20,7 @@ class DomainDrawingUpdateModel(BaseModel):
     file: Optional[str] = None  # File name (e.g., "F002.pdf")
     uploaded_file_id: Optional[str] = None  # Foreign key to files table
     page: Optional[int] = None
-    extracted_type: Optional[str] = None  # Type extracted from processing (e.g., "建築")
+    extracted_type: Optional[str] = None  # Type extracted from processing (e.g., "Architecture")
     uploaded_drawing_type: Optional[str] = None  # English type (e.g., "design", "structure")
     job_id: Optional[str] = None  # Job foreign key
 
@@ -31,7 +31,7 @@ class DomainDrawingResponseModel(BaseModel):
     file: Optional[str] = None  # File name (e.g., "F002.pdf")
     uploaded_file_id: Optional[str] = None  # Foreign key to files table
     page: Optional[int] = None
-    extracted_type: Optional[str] = None  # Type extracted from processing (e.g., "建築")
+    extracted_type: Optional[str] = None  # Type extracted from processing (e.g., "Architecture")
     uploaded_drawing_type: Optional[str] = None  # English type (e.g., "design", "structure")
     job_id: Optional[str] = None  # Job foreign key
     created_at: Optional[datetime] = None
@@ -69,7 +69,7 @@ class DrawingModel(BaseModel):
     file: Optional[str] = None  # File name (e.g., "F002.pdf")
     uploaded_file_id: Optional[str] = None  # Foreign key to files table
     page: Optional[int] = None
-    extracted_type: Optional[str] = None  # Type extracted from processing (e.g., "建築")
+    extracted_type: Optional[str] = None  # Type extracted from processing (e.g., "Architecture")
     uploaded_drawing_type: Optional[str] = None  # English type (e.g., "design", "structure")
     job_id: Optional[str] = None  # Job foreign key
     created_at: Optional[datetime] = None

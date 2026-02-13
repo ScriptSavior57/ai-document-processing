@@ -26,16 +26,16 @@ app = FastAPI(
 )
 
 
-# 依存性注入でconfigを取得できるようにする
+# Dependency injection to get config
 async def get_config_dependency():
     return get_config()
 
 
-# アプリケーション起動時の設定読み込み
+# Load configuration on application startup
 @app.on_event("startup")
 async def startup_event():
     app.state.config = get_config()
-    # 必要な初期化処理
+    # Required initialization processing
 
 
 # Custom OpenAPI

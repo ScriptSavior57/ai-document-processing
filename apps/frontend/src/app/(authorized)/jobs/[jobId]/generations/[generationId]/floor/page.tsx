@@ -176,7 +176,7 @@ export default function FloorListPage() {
         );
       },
     },
-    // TODO: 登録日時カラムは削除 - 将来的に必要な場合は以下のコメントアウトを解除
+    // TODO: Registration date column removed - uncomment below if needed in the future
     // {
     //   key: "registeredTime",
     //   label: t("registrationDate", { ns: "common" }),
@@ -188,7 +188,7 @@ export default function FloorListPage() {
     //     </span>
     //   ),
     // },
-    // TODO: 操作カラムは削除 - 将来的に必要な場合は以下のコメントアウトを解除
+    // TODO: Actions column removed - uncomment below if needed in the future
     // {
     //   key: "action",
     //   label: t("action", { ns: "common" }),
@@ -251,7 +251,7 @@ export default function FloorListPage() {
                 <Heading icon={<FileIcon />} title={tNav("jobManagement")} />
                 <Breadcrumb crumbs={breadcrumbs} />
               </div>
-              {/* TODO: 新規作成ボタンをコメントアウト - 将来的に必要な場合は以下のコメントアウトを解除 */}
+              {/* TODO: Create button commented out - uncomment below if needed in the future */}
               {/* <PrimaryButton icon={<PlusIcon />} onClick={handleCreateClick}>
                 {t("createFloor")}
               </PrimaryButton> */}

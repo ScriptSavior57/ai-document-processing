@@ -135,7 +135,7 @@ export default function TableFigureListPage() {
         </div>
       ),
     },
-    // TODO: 作成日時カラムは削除 - 将来的に必要な場合は以下のコメントアウトを解除
+    // TODO: Created date column removed - uncomment below if needed in the future
     // {
     //   key: "createdAt",
     //   label: tCommon("createdAt"),
@@ -149,7 +149,7 @@ export default function TableFigureListPage() {
     //     </div>
     //   ),
     // },
-    // TODO: 操作カラムは削除 - 将来的に必要な場合は以下のコメントアウトを解除
+    // TODO: Actions column removed - uncomment below if needed in the future
     // {
     //   key: "actions",
     //   label: tCommon("actions"),
@@ -276,7 +276,7 @@ export default function TableFigureListPage() {
                 />
                 <Breadcrumb crumbs={breadcrumbItems} />
               </div>
-              {/* TODO: 作成ボタンをコメントアウト - 将来的に必要な場合は以下のコメントアウトを解除 */}
+              {/* TODO: Create button commented out - uncomment below if needed in the future */}
               {/* <PrimaryButton icon={<PlusIcon />} onClick={handleCreateClick}>
                 {t("createTableFigure")}
               </PrimaryButton> */}
